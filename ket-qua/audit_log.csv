@@ -1,21 +1,21 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
-lo1,s01f29,p1,Cyclist,2,P2,Y,E7,chinh,lo,Y,Lệch ngang ~0.35m; dịch (-0.35;+0.35) tăng 61->115 điểm LiDAR
-lo1,s01f29,p4,Car,2,P2,Y,E7,chinh,lo,Y,Box lệch khỏi cụm điểm xe; dịch (-0.35;+0.35) tăng 0->29 điểm LiDAR
-lo1,s01f29,p6,Car,2,P2,Y,E7,chinh,lo,Y,Lệch cùng chiều (-0.35;+0.35) khớp toàn lô L-XY (tăng 8->10 điểm)
-lo2,s03f33,p4,Car,2,P2,Y,OK,,le,N,Car gần 4.6m kích thước 4.12x1.69x1.57m base -1.65m hướng yaw 357deg hợp lệ
-lo2,s01f05,p14,Car,2,P2,Y,OK,,le,N,Car gần 5.3m kích thước 4.64x1.93x1.30m base -1.62m hướng yaw 0.4deg hợp lệ
-lo2,s05f28,p15,Truck,2,P2,Y,OK,,le,N,Truck 8.2m kích thước 4.35x1.93x1.55m base -1.81m trong Bảng 4.3; lô L-NONE
+lo1,s01f29,p1,Cyclist,1,P1,Y,E7,chinh,lo,Y,Lệch ngang ~0.35m; dịch (-0.35;+0.35) tăng 61->115 điểm LiDAR
+lo1,s01f29,p4,Car,1,P1,Y,E7,chinh,lo,Y,Box lệch khỏi cụm điểm xe; dịch (-0.35;+0.35) tăng 0->29 điểm LiDAR
+lo1,s01f29,p6,Car,1,P1,Y,E7,chinh,lo,Y,Lệch cùng chiều (-0.35;+0.35) khớp toàn lô L-XY (tăng 8->10 điểm)
+lo2,s03f33,p4,Car,1,P1,Y,OK,,le,N,Car gần 4.6m kích thước 4.12x1.69x1.57m base -1.65m hướng yaw 357deg hợp lệ
+lo2,s01f05,p14,Car,1,P1,Y,OK,,le,N,Car gần 5.3m kích thước 4.64x1.93x1.30m base -1.62m hướng yaw 0.4deg hợp lệ
+lo2,s05f28,p15,Truck,1,P1,Y,OK,,le,N,Truck 8.2m kích thước 4.35x1.93x1.55m base -1.81m trong Bảng 4.3; lô L-NONE
 lo6,s01f43,p3,Car,2,P1,Y,E2,nang,lo,Y,Đáy box -1.43m cao hơn mặt đất -1.82m (+0.39m); hạ dz=-0.45m khớp mặt đường
 lo6,s01f56,p2,Cyclist,2,P1,Y,E2,nang,lo,Y,Đáy box -0.42m cao hơn mặt đất -1.26m (+0.84m); hạ dz=-0.45m đưa về nền chung
 lo6,s02f34,p7,Car,2,P1,Y,E2,nang,lo,Y,Đáy box -1.78m cao hơn mặt đất -2.30m (+0.52m); xác nhận L-Z toàn lô
-lo3,s01f33,p23,Cyclist,1,P2,Y,E6,chinh,le,Y,"pp_id 802: box ma, thực tế là bụi cây, không có Cyclist"
-lo3,s03f45,p3,Cyclist,1,P2,Y,E6,chinh,le,Y,"pp_id 957: box ma, không có Cyclist"
-lo3,s03f14,p25,Cyclist,1,P2,Y,E1,nang,lo,Y,pp_id 787: camera thấy mũi tên box ngược hướng xe đạp di chuyển
-lo3,s01f33,p6,Cyclist,1,P2,Y,E6,chinh,le,Y,"pp_id 882: box ma, thực tế là cây"
-lo3,s03f14,p17,Cyclist,1,P2,Y,E1,nang,lo,Y,pp_id 101: camera thấy mũi tên box ngược hướng xe đạp di chuyển
-lo3,s01f33,p3,Cyclist,1,P2,Y,E1,nang,lo,Y,"pp_id 439 (8.6 m, script không cờ): mũi tên box ngược hướng di chuyển -> lật cả class Cyclist, xác nhận L-YAW"
-lo4,s04f07,p6,Car,1,P2,Y,E3,nang,lo,Y,"pp_id 156: box hụt, điểm LiDAR thò ra ngoài đầu xe"
-lo4,s04f27,p7,Car,1,P2,Y,E3,nang,lo,Y,"pp_id 405: box hụt, không bao hết xe; xác nhận L-SIZE Car"
+lo3,s01f33,p23,Cyclist,2,P3,Y,E6,chinh,le,Y,"pp_id 802: box ma, thực tế là bụi cây, không có Cyclist"
+lo3,s03f45,p3,Cyclist,2,P3,Y,E6,chinh,le,Y,"pp_id 957: box ma, không có Cyclist"
+lo3,s03f14,p25,Cyclist,2,P3,Y,E1,nang,lo,Y,pp_id 787: camera thấy mũi tên box ngược hướng xe đạp di chuyển
+lo3,s01f33,p6,Cyclist,2,P3,Y,E6,chinh,le,Y,"pp_id 882: box ma, thực tế là cây"
+lo3,s03f14,p17,Cyclist,2,P3,Y,E1,nang,lo,Y,pp_id 101: camera thấy mũi tên box ngược hướng xe đạp di chuyển
+lo3,s01f33,p3,Cyclist,2,P3,Y,E1,nang,lo,Y,"pp_id 439 (8.6 m, script không cờ): mũi tên box ngược hướng di chuyển -> lật cả class Cyclist, xác nhận L-YAW"
+lo4,s04f07,p6,Car,2,P3,Y,E3,nang,lo,Y,"pp_id 156: box hụt, điểm LiDAR thò ra ngoài đầu xe"
+lo4,s04f27,p7,Car,2,P3,Y,E3,nang,lo,Y,"pp_id 405: box hụt, không bao hết xe; xác nhận L-SIZE Car"
 lo6,s05f41,p7,Car,3,P2,Y,OK,,lo,Y,"pp_id 500, xác minh sau dz=-0.45 (task D25-ChillCungAI-sua-lo6): khe đáy-mặt đường ~0.12 m (trước 0.57 m), nóc box khớp nóc xe; trong mức các lô khác 0.05-0.14 m, dưới ngưỡng E2 0.3 m"
 lo6,s04f47,p8,Car,3,P2,Y,OK,,lo,Y,"pp_id 558, xác minh sau dz=-0.45: khe đáy-mặt đường ~0.15 m (trước 0.60 m), nóc box khớp nóc xe; không hạ thêm vì nóc sẽ cắt vào xe"
 lo6,s04f47,p11,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
