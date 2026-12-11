@@ -49,7 +49,6 @@ class LotContext:
         for box in boxes:
             self.by_frame.setdefault(box["frame"], []).append(box)
         self._points = {}
-        self._local = {}
 
     def points(self, frame):
         if frame not in self._points:
@@ -81,19 +80,6 @@ class LotContext:
             return None
         return ground
 
-    def local(self, box, margin=1.5):
-        """Points within the footprint grown by `margin` m and above the ground, cached per box."""
-        key = id(box)
-        if key not in self._local:
-            pts, u, v = self.footprint(box)
-            keep = (u <= box["l"] / 2 + margin) & (v <= box["w"] / 2 + margin)
-            keep &= np.abs(pts[:, 2] - box["z"]) <= box["h"] / 2 + 0.6
-            ground = self.ground_z(box)
-            floor = (ground if ground is not None else base(box)) + 0.25
-            local = pts[keep]
-            self._local[key] = local[local[:, 2] > floor]
-        return self._local[key]
-
     def neighbors(self, box, radius):
         return [o for o in self.by_frame.get(box["frame"], ()) if o is not box
                 and math.hypot(o["x"] - box["x"], o["y"] - box["y"]) <= radius]
@@ -120,186 +106,25 @@ def rule_points(box, ctx):
     return ["E6"] if len(ctx.points_in(box)) < 5 else []
 
 
-def rule_points_outside(box, ctx):
-    # E7 hint: the object's points sit mostly outside the box although many points are nearby.
-    near = ctx.local(box)
-    if len(near) < 30:
-        return []
-    return ["E7"] if len(ctx.points_in(box)) < 0.25 * len(near) else []
-
-
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
-# Thresholds below were set from the spread of the six lots (see ket-qua/script_note.md).
-# A class is only judged with enough boxes: one odd class of 5-10 boxes is a single-box issue.
-
-MIN_N = 20          # boxes of a class needed before a class-wide flag
-BASE_TOL = 0.30     # m, |median(base - ground)| above this is L-Z (natural spread 0.03-0.21)
-YAW_REV_RATE = 0.60  # share of Cyclists reversed vs nearest Car (natural 0-48 %)
-YAW_MIN_PAIRS = 8
-XY_MIN_SHIFT = 0.25  # m, best horizontal shift that a lot must agree on across classes
-XY_MIN_GAIN = 0.25   # relative gain in points inside the boxes after that shift
-SHIFT_GRID = np.round(np.arange(-0.8, 0.81, 0.1), 2)
-
-
-def _median(values):
-    return round(float(statistics.median(values)), 3)
-
-
-def _classes(lot, min_n):
-    groups = {}
-    for b in lot:
-        groups.setdefault(b["label"], []).append(b)
-    return {cls: g for cls, g in groups.items() if len(g) >= min_n}
-
-
-def _angle(a, b):
-    d = abs(a - b) % math.tau
-    return min(d, math.tau - d)
-
 
 def batch_rule_base(lot, ctx):
-    """L-Z: median of (box base - local ground) per class. Uses the ground under each box,
-    so it does not depend on the road height of the frame (REF_BASE kept as a second view)."""
-    evidence, flagged = {}, []
-    for cls, group in _classes(lot, 5).items():
-        dev = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
-        if len(dev) < 5:
+    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    evidence, flag = {}, False
+    for cls, ref in REF_BASE.items():
+        values = [base(b) for b in lot if b["label"] == cls]
+        if len(values) < 5:
             continue
-        key = cls.lower()
-        med = _median(dev)
-        evidence[f"base_minus_ground_{key}"] = med
-        evidence[f"median_base_{key}"] = _median([base(b) for b in group])
-        evidence[f"ref_base_{key}"] = REF_BASE.get(cls)
-        evidence[f"n_{key}"] = len(dev)
-        if len(group) >= MIN_N and abs(med) > BASE_TOL:
-            flagged.append(cls)
-            evidence[f"de_xuat_dz_{key}"] = round(-med, 2)
-    if flagged:
-        evidence["class_loi"] = flagged
-    return {"flag": bool(flagged), "type": "L-Z" if flagged else "L-NONE", "evidence": evidence}
+        median = round(statistics.median(values), 3)
+        evidence[f"median_base_{cls.lower()}"] = median
+        evidence[f"n_{cls.lower()}"] = len(values)
+        if abs(median - ref) > 0.25:
+            flag = True
+            evidence[f"ref_{cls.lower()}"] = ref
+    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-def batch_rule_size(lot, ctx):
-    """L-SIZE: median l/w/h per class against Table 4.3, plus share of boxes inside the table.
-    Flag a class when at least two of its median dimensions fall outside the table."""
-    evidence, flagged = {}, []
-    for cls, group in _classes(lot, 5).items():
-        key = cls.lower()
-        med = {k: _median([b[k] for b in group]) for k in "lwh"}
-        inside = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", SIZES[cls])) for b in group)
-        out = [k for k, (lo, hi) in zip("lwh", SIZES[cls]) if not lo <= med[k] <= hi]
-        evidence[f"median_lwh_{key}"] = [med["l"], med["w"], med["h"]]
-        evidence[f"ti_le_trong_bang_{key}"] = round(inside / len(group), 2)
-        if out:
-            evidence[f"ngoai_bang_{key}"] = out
-        if len(group) >= MIN_N and len(out) >= 2:
-            flagged.append(cls)
-    if flagged:
-        evidence["class_loi"] = flagged
-    return {"flag": bool(flagged), "type": "L-SIZE" if flagged else "L-NONE", "evidence": evidence}
-
-
-def _best_shift(group, ctx):
-    """Horizontal shift (dx, dy) on a 0.1 m grid that puts the most LiDAR points inside the boxes."""
-    total = np.zeros((len(SHIFT_GRID), len(SHIFT_GRID)))
-    for b in group:
-        pts = ctx.local(b)
-        if not len(pts):
-            continue
-        c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
-        zin = np.abs(pts[:, 2] - b["z"]) <= b["h"] / 2
-        px, py = pts[zin, 0] - b["x"], pts[zin, 1] - b["y"]
-        for i, dx in enumerate(SHIFT_GRID):
-            for j, dy in enumerate(SHIFT_GRID):
-                u, v = c * (px - dx) + s * (py - dy), -s * (px - dx) + c * (py - dy)
-                total[i, j] += np.count_nonzero((np.abs(u) <= b["l"] / 2) & (np.abs(v) <= b["w"] / 2))
-    zero = len(SHIFT_GRID) // 2
-    i, j = np.unravel_index(np.argmax(total), total.shape)
-    return float(SHIFT_GRID[i]), float(SHIFT_GRID[j]), total[zero, zero], total[i, j]
-
-
-def batch_rule_xy(lot, ctx):
-    """L-XY: for each class, find the shift that best fits the LiDAR points. Every class moved the
-    same way by >= 0.25 m with a clear gain means the whole lot is offset, not a few boxes."""
-    evidence, shifts = {}, {}
-    for cls, group in _classes(lot, 5).items():
-        dx, dy, before, after = _best_shift(group, ctx)
-        gain = (after - before) / max(before, 1)
-        key = cls.lower()
-        evidence[f"dich_tot_nhat_{key}"] = [dx, dy]
-        evidence[f"tang_diem_trong_box_{key}"] = round(gain, 2)
-        if math.hypot(dx, dy) >= XY_MIN_SHIFT and gain >= XY_MIN_GAIN:
-            shifts[cls] = (dx, dy)
-    # A size error also makes a shift look good for that one class, so require two classes to agree.
-    agree = [c for c in shifts if sum(math.hypot(shifts[c][0] - o[0], shifts[c][1] - o[1]) <= 0.25
-                                      for o in shifts.values()) >= 2]
-    flag = len(agree) >= 2
-    if flag:
-        evidence["class_loi"] = agree
-        evidence["de_xuat_dx_dy"] = [round(_median([shifts[c][0] for c in agree]), 2),
-                                     round(_median([shifts[c][1] for c in agree]), 2)]
-    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
-
-
-def batch_rule_yaw_cyclist(lot, ctx):
-    """L-YAW (signal only): Cyclists heading against the nearest Car within 8 m. Perpendicular
-    pairs (crossing) are left out. Confirm on camera at least twice before calling it."""
-    same = rev = perp = 0
-    for b in lot:
-        if b["label"] != "Cyclist":
-            continue
-        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
-        if not cars:
-            continue
-        o = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
-        a = _angle(o["yaw"], b["yaw"])
-        if a > math.radians(135):
-            rev += 1
-        elif a < math.radians(45):
-            same += 1
-        else:
-            perp += 1
-    pairs = same + rev
-    rate = round(rev / pairs, 2) if pairs else None
-    flag = pairs >= YAW_MIN_PAIRS and rate >= YAW_REV_RATE
-    evidence = {"cyclist_nguoc_car": rev, "cyclist_cung_chieu_car": same, "cyclist_vuong_goc": perp,
-                "ti_le_nguoc": rate, "can_xem_camera": flag}
-    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
-
-
-def batch_rule_yaw_axis(lot, ctx):
-    """L-YAW (rotation other than 180°): heading against the main axis of the Car's points.
-    PCA only gives the axis, so this catches a 90° turn, not a head-tail flip."""
-    diffs = []
-    for b in lot:
-        if b["label"] != "Car":
-            continue
-        pts = ctx.local(b)
-        pts = pts[np.abs(pts[:, 2] - b["z"]) <= b["h"] / 2]
-        if len(pts) < 60:
-            continue
-        xy = pts[:, :2] - pts[:, :2].mean(0)
-        w, v = np.linalg.eigh(np.cov(xy.T))
-        if w[1] < 2 * w[0]:
-            continue
-        t = _angle(math.atan2(v[1, 1], v[0, 1]), b["yaw"]) % math.pi
-        diffs.append(math.degrees(min(t, math.pi - t)))
-    med = _median(diffs) if diffs else None
-    flag = len(diffs) >= MIN_N and med > 30
-    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE",
-            "evidence": {"car_lech_truc_diem_deg": med, "n_car_pca": len(diffs)}}
-
-
-def batch_rule_ecodes(lot, ctx):
-    """No flag of its own: share of boxes per E code, to compare lots. Box rules are re-run here
-    so the numbers sit in the report next to the lot rules."""
-    counts, n = {}, len(lot)
-    for b in lot:
-        for rule in (rule_base, rule_size, rule_points, rule_points_outside):
-            for code in rule(b, ctx):
-                counts[code] = counts.get(code, 0) + 1
-    return {"flag": False, "type": "L-NONE",
-            "evidence": {f"ti_le_{k}": round(v / n, 3) for k, v in sorted(counts.items())} | {"n_box": n}}
+# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
 
 
 def read_lot(path):
@@ -351,7 +176,7 @@ def class_table(name, boxes):
 def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
-    report, flags, table, metrics = [], [], [], {}
+    report, flags, table = [], [], []
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
@@ -359,36 +184,17 @@ def run(lots):
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
                              for code in rule(box, ctx))
-        entries, all_evidence = [], {}
+        entries = []
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
-            evidence = result.get("evidence", {})
-            all_evidence.update({k: v for k, v in evidence.items() if k != "class_loi"})
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": evidence, "rule": rule_name})
-        metrics[name] = all_evidence
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": all_evidence}])
+                                "evidence": result.get("evidence", {}), "rule": rule_name})
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
         table.extend(class_table(name, boxes))
-    add_other_lots(report, metrics)
     return report, flags, table
-
-
-def add_other_lots(report, metrics):
-    """Next to each number in the evidence, put the median of the same number over the other lots."""
-    for entry in report:
-        others = {}
-        for key, value in entry["evidence"].items():
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                continue
-            rest = [m[key] for lot, m in metrics.items() if lot != entry["lot"]
-                    and isinstance(m.get(key), (int, float)) and not isinstance(m.get(key), bool)]
-            if rest:
-                others[key] = round(float(statistics.median(rest)), 3)
-        if others:
-            entry["evidence"]["trung_vi_lo_khac"] = others
 
 
 def main():
