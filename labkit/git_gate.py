@@ -33,7 +33,7 @@ def check_after_lock(repo, final_ref, *, staged=False):
     if changed:
         raise ValueError("tệp đã khóa bị đổi: " + ", ".join(changed))
 
-MEMBER_REPORT = re.compile(r"report/team/([0-9]+)_[^\s/]+\.md")
+MEMBER_REPORT = re.compile(r"report/team/([A-Za-z0-9]+)_[^\s/]+\.md")
 
 
 def team_members(repo):
@@ -53,7 +53,7 @@ def team_members(repo):
                 continue
             if not any(cells):
                 continue
-            if len(cells) != 4 or not re.fullmatch(r"[0-9]+", cells[0]) or not all(cells):
+            if len(cells) != 4 or not re.fullmatch(r"[A-Za-z0-9]+", cells[0]) or not all(cells):
                 raise ValueError("TEAM.md: điền MSSV, họ và tên, mã vai và phần việc cho mỗi thành viên")
             rows.append(cells[0])
     if not rows:

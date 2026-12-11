@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 25 · Batch Audit · ChillCungAI</title>
+  <style>
+    :root{--ink:#102a43;--muted:#627d98;--blue:#147d92;--teal:#1fa6a6;--orange:#f2994a;--red:#c94c4c;--bg:#f5f8fa;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;background:#dfe7ec;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+    .deck{max-width:1280px;margin:24px auto}.slide{width:1280px;min-height:720px;background:var(--bg);padding:58px 72px 44px;position:relative;overflow:hidden;page-break-after:always}.slide:last-child{page-break-after:auto}
+    .cover{background:linear-gradient(135deg,#0e2d43 0%,#126b7a 62%,#20a39f 100%);color:white;display:flex;flex-direction:column;justify-content:center}.cover:after{content:"";position:absolute;width:460px;height:460px;border:70px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:-100px}.kicker{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#8de0db;font-weight:bold}.cover h1{font-size:64px;line-height:1.04;max-width:830px;margin:20px 0 18px}.cover p{font-size:25px;max-width:760px;line-height:1.35;color:#d7f4f2}.cover .meta{margin-top:70px;font-size:18px;color:#bde8e5}.title{font-size:36px;line-height:1.1;margin:0 0 10px;color:var(--ink)}.subtitle{font-size:18px;color:var(--muted);margin:0 0 28px}.rule{height:5px;background:linear-gradient(90deg,var(--teal),var(--orange));width:100%;margin-bottom:28px}.grid2{display:grid;grid-template-columns:1.35fr .95fr;gap:28px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.panel{background:var(--white);border:1px solid #d7e2e8;border-radius:14px;padding:22px;box-shadow:0 4px 14px rgba(16,42,67,.06)}.panel h3{font-size:18px;margin:0 0 14px;color:var(--blue)}.big{font-size:54px;font-weight:800;color:var(--teal);line-height:1}.small{font-size:15px;color:var(--muted);line-height:1.45}.metric{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e5edf1;padding:12px 0}.metric:last-child{border-bottom:0}.metric b{font-size:25px}.metric span{color:var(--muted);font-size:14px}.bar{height:14px;background:#e6eef2;border-radius:10px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--teal);border-radius:10px}.bar.orange i{background:var(--orange)}.bar.red i{background:var(--red)}table{width:100%;border-collapse:collapse;font-size:16px;background:white;border-radius:12px;overflow:hidden}th{background:var(--ink);color:white;text-align:left;padding:12px}td{padding:12px;border-bottom:1px solid #e4edf1}tr:last-child td{border-bottom:0}.status{font-weight:bold;color:#157a62}.warn{font-weight:bold;color:#b75e1e}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{padding:18px;border-left:5px solid var(--teal);background:white;border-radius:8px}.step strong{display:block;font-size:20px;margin-bottom:8px}.quote{border-left:5px solid var(--orange);padding:18px 22px;background:#fff7ef;font-size:20px;line-height:1.4;margin-top:18px}.footer{position:absolute;bottom:18px;left:72px;right:72px;border-top:1px solid #d5e0e6;padding-top:10px;color:#78909c;font-size:12px;display:flex;justify-content:space-between}.cover .footer{color:#bde8e5;border-color:rgba(255,255,255,.25)}.tag{display:inline-block;padding:7px 11px;border-radius:20px;background:#e3f4f1;color:#147d92;font-weight:bold;font-size:13px;margin:3px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:14px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dot.o{background:var(--orange)}.dot.r{background:var(--red)}
+    @media(max-width:1300px){.deck{margin:0}.slide{width:100%;min-height:100vh;height:auto}.cover h1{font-size:48px}}
+    @media print{body{background:white}.deck{margin:0}.slide{width:100vw;height:100vh;min-height:0;padding:5vh 6vw 4vh}.footer{left:6vw;right:6vw}}
+  </style>
+</head>
+<body>
+<main class="deck">
+  <section class="slide cover">
+    <div class="kicker">Day 25 · Batch audit</div>
+    <h1>Từ cảnh báo cả lô đến quyết định Release</h1>
+    <p>Nhóm ChillCungAI kiểm tra 6 lô pre-label, sửa các lỗi có tính hệ thống và xác minh lại bằng QC độc lập.</p>
+    <div class="meta">K5-L2 · 6 lô · ngân sách mở box T4: 40 lượt · QC T6: 60 box</div>
+    <div class="footer"><span>ChillCungAI</span><span>01 / 05</span></div>
+  </section>
+
+  <section class="slide">
+    <h2 class="title">Bốn cảnh báo hệ thống, bốn cách xử lý</h2>
+    <p class="subtitle">Script sàng lọc theo độ lệch mặt đất, kích thước, dịch ngang và yaw; CVAT dùng để xác nhận trước khi sửa.</p>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>Lô</th><th>Cảnh báo</th><th>Bằng chứng chính</th><th>Xử lý</th></tr></thead>
+      <tbody>
+        <tr><td><b>lo1</b></td><td><span class="warn">L-XY</span></td><td>Car +46%, Cyclist +71%, Pedestrian +244% điểm khi dịch ngược</td><td>dx=-0.35, dy=+0.35</td></tr>
+        <tr><td><b>lo3</b></td><td><span class="warn">L-YAW</span></td><td>Cyclist ngược hướng Car 7/10 = 70%; có 3 box ma</td><td>dyaw=3.1416, bỏ 3 box ma</td></tr>
+        <tr><td><b>lo4</b></td><td><span class="warn">L-SIZE</span></td><td>Car 3.54×1.49×1.27 m; 0% trong Bảng 4.3</td><td>Scale L/W/H = 1.16</td></tr>
+        <tr><td><b>lo6</b></td><td><span class="warn">L-Z</span></td><td>Đáy box cao: Car +0.518 m, Cyclist +0.555 m</td><td>dz=-0.45</td></tr>
+      </tbody>
+    </table>
+    <div class="grid3" style="margin-top:26px"><div class="panel"><h3>Không cảnh báo</h3><div class="big">2</div><div class="small">lo2 và lo5 giữ nguyên pre-label</div></div><div class="panel"><h3>File sau sửa</h3><div class="big">4</div><div class="small">lo1, lo3, lo4, lo6</div></div><div class="panel"><h3>Quyết định</h3><div class="big">6/6</div><div class="small">Release theo QC và bằng chứng sau sửa</div></div></div>
+    <div class="footer"><span>Nguồn: batch_report.json, fix_log.csv, batch_report_sau_sua.json</span><span>02 / 05</span></div>
+  </section>
+
+  <section class="slide">
+    <h2 class="title">Các phép sửa làm chỉ số trở về vùng bình thường</h2>
+    <p class="subtitle">So sánh trước và sau sửa cho thấy lỗi hệ thống giảm, trong khi kiểm tra trực tiếp không phát hiện lỗi mới.</p>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="panel"><h3>lo6 · đáy box so với mặt đất</h3><div class="metric"><span>Car trước → sau</span><b>+0.518 → +0.068 m</b></div><div class="bar red"><i style="width:86%"></i></div><div class="metric"><span>Cyclist trước → sau</span><b>+0.555 → +0.105 m</b></div><div class="bar orange"><i style="width:81%"></i></div><p class="small">E2 giảm 135 → 73; điểm LiDAR trong box tăng 40,497 → 45,884. Hai box khác được P2 xác minh sau sửa.</p></div>
+      <div class="panel"><h3>lo4 · kích thước Car</h3><div class="metric"><span>Car trong Bảng 4.3</span><b>0% → 53%</b></div><div class="bar"><i style="width:53%"></i></div><div class="metric"><span>E3</span><b>49 → 2</b></div><div class="bar orange"><i style="width:12%"></i></div><p class="small">Giữ đáy box vì độ cao đáy vẫn đúng; chỉ scale ba cạnh theo hệ số 1.16.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:22px"><div class="panel"><h3>lo3 · hướng Cyclist</h3><div class="metric"><span>Tỷ lệ ngược hướng</span><b>70% → 43%</b></div><p class="small">Camera xác nhận ba Cyclist thật và loại ba box ma trước khi giữ phép lật yaw.</p></div><div class="panel"><h3>lo1 · dịch ngang</h3><div class="metric"><span>Điểm trong box</span><b>+50.5%</b></div><p class="small">Phép dịch (-0.35, +0.35) được giữ; cảnh báo Cyclist L-Z còn lại chỉ vượt ngưỡng 0.014 m và được xem là tín hiệu biên.</p></div></div>
+    <div class="footer"><span>Nguồn: fix_log.csv, batch_report.json, batch_report_sau_sua.json</span><span>03 / 05</span></div>
+  </section>
+
+  <section class="slide">
+    <h2 class="title">QC độc lập không tìm thấy lỗi lặp lại</h2>
+    <p class="subtitle">Nhóm rút mẫu bằng seed ChillCungAI trên phiên bản file cuối và kiểm đủ 60 box trong bán kính ngang 50 m.</p>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Phân bổ mẫu QC</h3><table><thead><tr><th>Lô</th><th>Số box</th><th>Kết quả</th></tr></thead><tbody><tr><td>lo1</td><td>14</td><td class="status">14/14 OK</td></tr><tr><td>lo2</td><td>10</td><td class="status">10/10 OK</td></tr><tr><td>lo3</td><td>9</td><td class="status">9/9 OK</td></tr><tr><td>lo4</td><td>10</td><td class="status">10/10 OK</td></tr><tr><td>lo5</td><td>9</td><td class="status">9/9 OK</td></tr><tr><td>lo6</td><td>8</td><td class="status">8/8 OK</td></tr></tbody></table></div>
+      <div class="panel"><h3>Đọc kết quả</h3><div class="big">60/60</div><p class="small">box hợp lệ sau khi cập nhật hash theo các file cuối của lo3 và lo4.</p><div class="metric"><span>Lỗi nặng</span><b>0</b></div><div class="metric"><span>Lỗi chính</span><b>0</b></div><div class="metric"><span>Khuyến nghị script</span><b>6 Release</b></div><div class="legend"><span><i class="dot"></i>OK</span><span><i class="dot o"></i>đã sửa</span><span><i class="dot r"></i>cảnh báo cần giải thích</span></div></div>
+    </div>
+    <div class="quote">QC không thay thế bằng chứng T4: QC trả lời “bản cuối có còn lỗi lặp lại không”, còn audit_log ghi những box nhóm đã mở để xác nhận nguyên nhân và phép sửa.</div>
+    <div class="footer"><span>Nguồn: qc.csv và scripts/qc_sample.py summary</span><span>04 / 05</span></div>
+  </section>
+
+  <section class="slide">
+    <h2 class="title">Quyết định cuối: Release cả 6 lô, ghi rõ phần còn bỏ sót</h2>
+    <p class="subtitle">Nhóm giữ quyết định Release sau sửa; điều kiện đi kèm là tiếp tục theo dõi cảnh báo biên ở lo1.</p>
+    <div class="rule"></div>
+    <div class="grid2"><div class="panel"><h3>Quyết định</h3><div class="grid3"><div><div class="big">6</div><div class="small">lô Release</div></div><div><div class="big">4</div><div class="small">lô có bản sửa</div></div><div><div class="big">2</div><div class="small">lô giữ nguyên</div></div></div><p class="small" style="margin-top:22px">lo1, lo3, lo4 và lo6 dùng file `_fixed.json`. lo2 và lo5 dùng pre-label gốc.</p></div><div class="panel"><h3>Điều nhóm bỏ sót</h3><p style="font-size:20px;line-height:1.45">Script không tự phân biệt hoàn hảo box ma với vật thật. Ở lo3, ba Cyclist bị đếm trong tín hiệu yaw thực ra là cây/bụi cây; camera là bước xác nhận bắt buộc.</p></div></div>
+    <div class="timeline"><div class="step"><strong>Giữ phép sửa</strong><span class="small">Khi chỉ số sau sửa cải thiện và box khác xác nhận hình học đúng.</span></div><div class="step"><strong>Release</strong><span class="small">Khi batch không còn lỗi hệ thống đáng tin cậy và QC không có lỗi lặp lại.</span></div><div class="step"><strong>Theo dõi</strong><span class="small">lo1 còn L-Z Cyclist ở +0.314 m, sát ngưỡng và cần người kiểm tra nếu tiếp tục.</span></div></div>
+    <div class="footer"><span>Nguồn: decision.md, diagnosis.json, group_report.md</span><span>05 / 05</span></div>
+  </section>
+</main>
+</body>
+</html>

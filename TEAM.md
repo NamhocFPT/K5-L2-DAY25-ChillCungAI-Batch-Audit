@@ -14,7 +14,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | 2A202603186 | Nguyễn Hoài Nam | P1 | Phụ trách hướng dẫn: kế hoạch (`audit_plan.md`), mã lỗi, luật quyết định, nguyên nhân gốc, Git/tag, báo cáo nhóm |
 | 2A202603187 | Đỗ Hoàng Anh | P2 | Phụ trách script (máy chung 6 lô): `batch_checks.py`, `script_note.md`, `fix_lot.py`, `batch_report*.json` |
 | 2A202603158 | Nguyễn Quốc Thắng | P3 | Phụ trách nhật ký & lỗi model: `audit_log.csv` (canh ngân sách 40), `fix_log.csv`, `model_defect_report.md`, phiếu lỗi |
-| 2A202603116 | Nguyễn Quang Thức | P4 | Phụ trách QC & quyết định: QC ≥ 60 box, `qc.csv`, `decision.md`, `diagnosis.json`, slide `present.pdf` |
+| 2A202603116 | Nguyễn Quang Thức | P4 | Phụ trách QC & quyết định: QC ≥ 60 box, `qc.csv`, `decision.md`, `diagnosis.json`, slide `present.html`/`present.pdf` |
 
 ## Chia vòng
 
@@ -41,6 +41,8 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | 1 · Đọc báo cáo script | lo1, lo2 | lo3 | lo4 | lo5 | lo6 |
 | 2 · Mở box và sửa | lo6 | lo1, lo2 | lo3 | lo4 | lo5 |
 | 3 · Xác minh sau sửa | lo5 | lo6 | lo1, lo2 | lo3 | lo4 |
+
+## Vai trò tóm tắt
 
 | Vai trò | Thành viên |
 | --- | --- |
