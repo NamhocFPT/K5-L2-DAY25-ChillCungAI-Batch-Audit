@@ -1,15 +1,17 @@
-# TK-4 · Lỗi lẻ của model trên Pedestrian (lệch đáy & kích thước tản mạn) và box ma E6 ở Car (lo5 và nền 6 lô)
+# TK-4 · Lỗi ngược hướng hệ thống (L-YAW) trên class Cyclist và box ma bụi cây (E6) ở lô lo3
 
-<!-- Phụ trách: P3 (Nguyễn Quốc Thắng · trực tiếp phụ trách Vòng 1 lo5 và chủ trì T5) -->
+<!-- Phụ trách: P3 & P2 (P3 chủ trì T5, số liệu đồng bộ từ audit_log.csv, fix_log.csv, script_note.md, batch_report_sau_sua.json) -->
 
 - **Mã:** TK-4
-- **Batch:** lo5 (lỗi nền cũng xuất hiện ở lo1, lo3, lo4, lo6)
-- **Mức:** chinh
-- **Trạng thái:** mở
-- **Kiểu:** E2, E3, E6 (lỗi model cố hữu, không phải lỗi cả lô `L-NONE`)
-- **Hiện tượng:** Dù `lo5` không có lỗi cả lô (`Car` đáy − đất `+0,143 m`, 69% trong Bảng 4.3; `Cyclist` `+0,026 m`, 94% trong Bảng 4.3), model PointPillars vẫn phát sinh hai nhóm lỗi lẻ rõ rệt: (1) trên `Pedestrian` (n = 10), trung vị đáy lệch mặt đất `+0,494 m` nhưng tản mạn từ `-0,45 m` đến `+1,06 m` và `80%` box ngoài Bảng 4.3 (trung vị dài `0,982 m` > ngưỡng `0,9 m`, 7 cờ E2, 3 cờ E3, 5 cờ E7); (2) trên `Car`, có `10` box bị cờ `E6` (< 5 điểm LiDAR trong box, chiếm `ti_le_E6 = 0,055` toàn lô; tương tự nền `0,042` ở các lô khác).
-- **Bằng chứng:** `ket-qua/batch_report.json` (mục `lo5`: `base_minus_ground_pedestrian = 0,494`, `ti_le_trong_bang_pedestrian = 0,2`, `ngoai_bang_pedestrian = ["l"]`, `ti_le_E6 = 0,055`), `ket-qua/script_note.md` (Mục 2 ghi nhận độ lệch `Pedestrian` lo5 tản mạn `-0,45` đến `+1,06 m`), `ket-qua/flags.csv` (15 cờ trên 7/10 box `Pedestrian` và 10 cờ `E6` trên `Car` ở `lo5`). `[CẬP NHẬT SAU T4: ghi dòng audit_log.csv khi mở kiểm box Pedestrian/Car E6 trên CVAT để xác nhận box ma hay vật xa/bị che]`.
-- **Ví dụ:** `Pedestrian`: `s01f18:p21` (E2+E3+E7), `s02f33:p4` (E2+E3+E7), `s05f19:p7` (E2+E3+E7). `Car` nghi box ma `E6`: `s01f18:p9` (E2+E6+E7), `s02f33:p3` (E2+E6+E7), `s04f13:p7` (E6), `s04f58:p12` (E6).
-- **Tác động:** Không đủ cấu thành lỗi cả lô (vì `Pedestrian` chỉ 10 box và lệch không đồng hướng, `E6` rải rác ~4–5% ở hầu hết các lô cùng model), nhưng nếu không lọc bằng ngưỡng điểm/độ tin cậy `pp_score` sẽ làm tăng công xóa/sửa tay (0,3 công/box xóa, 0,5 công/box sửa) và gây nhiễu cho nhóm vật thể nhỏ dễ tổn thương (`Pedestrian`).
-- **Đề nghị:** Đội model (1) tinh chỉnh ngưỡng điểm tự tin `pp_score` hoặc lọc tối thiểu số điểm LiDAR trong box để giảm `E6` box ma ở cự ly xa; (2) hiệu chỉnh lại anchor chiều dài và ước lượng cao độ Z cho class `Pedestrian` (đặc biệt trên vỉa hè).
-- **Đã làm:** Không áp dụng phép dịch/co giãn toàn lô cho `lo5` vì dễ làm hỏng phần `Car`/`Cyclist` đang đúng (`L-NONE`). `[CẬP NHẬT SAU T4/T6: ghi rõ có dùng fix_lot.py --drop xóa box ma đã xác nhận hay giữ nguyên pre-label gốc + kết quả QC lo5]`.
+- **Batch:** `lo3`
+- **Mức:** `nang` (nặng)
+- **Trạng thái:** đã sửa hàng loạt & xóa 3 box ma (chờ P4 xác minh Vòng 3 & QC T6)
+- **Kiểu:** `L-YAW` (`E1` lặp toàn bộ class `Cyclist`) + `E6` (box ma bụi cây điểm tin cậy thấp)
+- **Hiện tượng:** Toàn bộ **38 box `Cyclist`** của `lo3` bị lật ngược đầu–đuôi `180°` (script `batch_rule_yaw_cyclist` ghi nhận `7/10 = 70%` ngược chiều `Car` trong 8 m, trung vị 5 lô khác `27%`). Khi mở kiểm 6 box `Cyclist` trên camera (P2), nhóm phát hiện đồng thời **2 vấn đề**: (1) **3/3 `Cyclist` thật** (gồm cả 1 box gần `8,6 m` không bị script gắn cờ) đều có mũi tên ngược hướng di chuyển → xác nhận lỗi cả class **`L-YAW`**; (2) **3 box `Cyclist` điểm tin cậy thấp** (`score 0,27–0,37`) thực chất là bụi cây/cây có `74–126` điểm LiDAR (`E6`), lọt qua `rule_points` (`< 5` điểm) và làm phồng tỉ lệ ngược của script từ `4/7 (57%)` lên `7/10 (70%)`.
+- **Bằng chứng:** `ket-qua/batch_report.json` (`batch_rule_yaw_cyclist`, `lo3`: `7/10 = 70%`); `ket-qua/audit_log.csv` (dòng 11–16, `reviewer=P2`: 3 dòng `E1` xác nhận ngược hướng trên camera và 3 dòng `E6` xác nhận bụi cây/cây); `ket-qua/script_note.md` (Mục 2 & Mục 3); `ket-qua/fix_log.csv` (2 dòng `lo3`: `--dyaw 3.1416` và `--drop 3 box`); `ket-qua/batch_report_sau_sua.json` (`lo3`: `L-NONE`).
+- **Ví dụ:**
+  - Lỗi `L-YAW` (`E1` xác nhận camera): `s03f14`, `p25` (`Cyclist`, `pp_id=787`, `26,6 m`); `s03f14`, `p17` (`Cyclist`, `pp_id=101`, `27,1 m`); `s01f33`, `p3` (`Cyclist`, `pp_id=439`, `score=0,2699`, `8,6 m`, script không cờ vẫn ngược hướng)
+  - Lỗi `E6` box ma bụi cây (đã xóa): `s01f33`, `p23` (`pp_id=802`, bụi cây), `s03f45`, `p3` (`pp_id=957`, không có vật), `s01f33`, `p6` (`pp_id=882`, cây) — đều có `score 0,27–0,37` và `74–126` điểm LiDAR
+- **Tác động:** Ảnh hưởng toàn bộ **38 box `Cyclist`** (20,8% tổng 183 box của `lo3`). Lật ngược `180°` vượt xa ngưỡng `10°` của rubric công sửa, khiến toàn bộ nhãn `Cyclist` bị sai hướng di chuyển (`E1`); đồng thời các box ma bụi cây làm tăng nhiễu và công xóa thủ công.
+- **Đề nghị:** Đội model / quy trình (1) kiểm tra lại quy ước góc `yaw` khi xuất riêng class `Cyclist` cho `lo3`; (2) tăng ngưỡng lọc `pp_score` (ví dụ `≥ 0,40`) hoặc bổ sung phân loại hình học bụi cây/cây cho đầu dự đoán `Cyclist` để giảm `E6` có nhiều điểm LiDAR.
+- **Đã làm:** Nhóm đã thực hiện 2 bước trên `lo3` tạo `ket-qua/lo3_fixed.json` (`183 → 180` box): (1) xoay `180°` toàn bộ class `Cyclist` (`--class Cyclist --dyaw 3.1416`, 38 box); (2) xóa 3 box ma đã xác nhận (`--drop s01f33:p23 s03f45:p3 s01f33:p6`). Sau sửa (`batch_report_sau_sua.json`), `lo3` chuyển về **`L-NONE`**: tỉ lệ `Cyclist` ngược giảm **`7/10 (70%) → 3/7 (43%)`**, `ti_le_E2 = 0,256`, `ti_le_E6 = 0,022`, `ti_le_E7 = 0,178` đều tốt hơn trung vị 5 lô còn lại (chờ P4 xác minh Vòng 3 và QC T6).

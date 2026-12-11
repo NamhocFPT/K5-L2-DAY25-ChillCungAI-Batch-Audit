@@ -1,15 +1,18 @@
-# TK-3 · Lô lo1 bị lệch vị trí mặt bằng XY đồng loạt trên cả 3 class (dx ≈ -0,4 m, dy ≈ +0,4 m)
+# TK-3 · Lỗi lệch vị trí mặt bằng hệ thống (L-XY) toàn lô lo1 (dx = -0,35 m, dy = +0,35 m)
 
-<!-- Phụ trách: P4 & P3 (P3 chủ trì T5 & xác minh Vòng 3 lo1, P4/P2 đối chiếu sau T4) -->
+<!-- Phụ trách: P3 & P4 (P3 chủ trì T5 & xác minh Vòng 3 lo1, số liệu đồng bộ từ audit_log.csv, fix_log.csv, batch_report_sau_sua.json) -->
 
 - **Mã:** TK-3
-- **Batch:** lo1
-- **Mức:** nang
-- **Trạng thái:** mở
-- **Kiểu:** L-XY (gây 92 cờ E7 trên toàn lô)
-- **Hiện tượng:** Toàn bộ các class trong `lo1` (220 box: 142 `Car`, 69 `Cyclist`, 9 `Pedestrian`) đều bị dịch ngang cùng một vector so với cụm điểm LiDAR: phép dò lưới tối ưu cho `Car` `(-0,4; +0,3) m` (+46% điểm trong box), `Cyclist` `(-0,4; +0,4) m` (+71% điểm), `Pedestrian` `(-0,5; +0,4) m` (+244% điểm), trong khi 5 lô còn lại độ tăng điểm đều ≈ `0%` (`0,0–0,01`).
-- **Bằng chứng:** `ket-qua/batch_report.json` (mục `lo1`, `rule = batch_rule_xy`, `de_xuat_dx_dy = [-0,4, 0,4]`), `ket-qua/flags.csv` (92 cờ `E7`: 58 `Cyclist`, 27 `Car`, 7 `Pedestrian`; kéo theo 18 cờ `E6` do box trượt khỏi cụm điểm). `[CẬP NHẬT SAU T4: ghi dòng audit_log.csv khi P2 mở Vòng 2 và P3 mở xác minh Vòng 3 trên CVAT]`.
-- **Ví dụ:** `s01f29:p6` (`Car`, E7), `s01f59:p7` (`Car`, E2+E7), `s03f49:p5` (`Car`, E2+E7), `s01f29:p1` (`Cyclist`, E7), `s01f59:p3` (`Cyclist`, E2+E7), `s03f21:p5` (`Cyclist`, E2+E7).
-- **Tác động:** Ảnh hưởng toàn bộ 220 box của `lo1` (lô lớn nhất trong 6 lô). Độ lệch ngang `hypot(-0,4; 0,4) ≈ 0,57 m` vượt xa ngưỡng tâm 3D `0,3 m` (`E7`), đặc biệt làm các box nhỏ như `Cyclist` và `Pedestrian` trượt gần như hoàn toàn khỏi vật thể (IoU BEV sụt giảm nặng).
-- **Đề nghị:** Đội model/pipeline rà soát lại bước biến đổi tọa độ mặt bằng (extrinsic / offset XY) của `lo1` trước khi xuất pre-label, và tích hợp bước kiểm tra độ khớp cụm điểm LiDAR đa class như `batch_rule_xy`.
-- **Đã làm:** `[CẬP NHẬT SAU T4: ghi lệnh fix_lot.py --dx ... --dy ... tạo ket-qua/lo1_fixed.json, mức tăng điểm/số cờ E7 sau sửa trong batch_report_sau_sua.json, và ≥ 2 box khác mà P3 đã xác minh lại ở Vòng 3]`.
+- **Batch:** `lo1`
+- **Mức:** `nang` (nặng)
+- **Trạng thái:** đã sửa hàng loạt (chờ P3 xác minh Vòng 3 & QC T6)
+- **Kiểu:** `L-XY` (`E7` lặp đồng loạt cả 3 class)
+- **Hiện tượng:** Toàn bộ **220 box** của `lo1` (`142 Car`, `69 Cyclist`, `9 Pedestrian`) bị lệch vị trí ngang theo cùng một vector so với cụm điểm LiDAR: lưới dò tối ưu cho `Car (-0,4; +0,3)` (+46% điểm), `Cyclist (-0,4; +0,4)` (+71% điểm), `Pedestrian (-0,5; +0,4)` (+244% điểm), trong khi 5 lô còn lại độ tăng điểm đều ≈ `0%`. Lỗi gây ra **`92` cờ `E7`** (58 `Cyclist`, 27 `Car`, 7 `Pedestrian`) và phủ đều cả 3 dải khoảng cách (`Car`: `52% < 15 m | 49% 15–30 m | 51% 30–50 m`; `Cyclist`: `100% | 91% | 96%`).
+- **Bằng chứng:** `ket-qua/batch_report.json` (`batch_rule_xy`, `lo1`: `de_xuat_dx_dy = [-0,4, 0,4]`); `ket-qua/audit_log.csv` (dòng 2–4, `pass=2, reviewer=P2`, xác nhận 3 box `E7` dịch `(-0,35; +0,35)` làm điểm LiDAR trong box tăng vọt); `ket-qua/fix_log.csv` (dòng `lo1`, `dx=-0,35; dy=0,35`); `ket-qua/batch_report_sau_sua.json` và `ket-qua/script_note.md` (Mục 2 giải thích cảnh báo nhầm `L-Z` trên `Cyclist`).
+- **Ví dụ:**
+  - `s01f29`, `p1` (`Cyclist`, `pp_id=252`, `score=0,3142`): lệch ngang `~0,35 m`; sau dịch `(-0,35; +0,35)` số điểm LiDAR trong box tăng **`61 → 115`** (+88,5%)
+  - `s01f29`, `p4` (`Car`, `pp_id=727`, `score=0,2175`): box trượt hoàn toàn khỏi cụm điểm xe; sau dịch tăng **`0 → 29`** điểm LiDAR
+  - `s01f29`, `p6` (`Car`, `pp_id=313`, `score=0,1736`): lệch cùng chiều, sau dịch tăng **`8 → 10`** điểm
+- **Tác động:** Ảnh hưởng toàn bộ **220 box** (lô đông box nhất trong 6 lô). Độ lệch `hypot(-0,35; 0,35) ≈ 0,495 m` vượt xa ngưỡng tâm 3D `0,3 m` (`E7`), khiến các vật nhỏ như `Cyclist` (69 box) và `Pedestrian` (9 box) trượt gần như hoàn toàn khỏi vật thể thật và làm rớt IoU BEV xuống dưới `0,5`.
+- **Đề nghị:** Đội model / quy trình rà soát phép biến đổi tọa độ mặt bằng (extrinsic / offset XY) của khâu xuất pre-label `lo1`, đồng thời đưa quy tắc tối ưu độ phủ điểm LiDAR đa class (`batch_rule_xy`) vào bước kiểm tra tự động trước khi bàn giao.
+- **Đã làm:** Nhóm đã áp dụng `python scripts/fix_lot.py data/lo1/prelabel.json --out ket-qua/lo1_fixed.json --dx -0.35 --dy 0.35` trên toàn bộ 220 box. Sau sửa, cờ `E7` giảm **`92 → 55` (−40,2%)**, tổng điểm LiDAR trong box tăng **`30 406 → 45 760` (+50,5%)** và hết hẳn `L-XY`. Lưu ý `batch_report_sau_sua.json` phát sinh cảnh báo nhầm `L-Z` trên riêng `Cyclist` (`+0,314 m` sát ngưỡng `0,30 m`), nhưng đo đáy trừ điểm thấp nhất bên trong box cho `-0,05 m` (bình thường; `Car` đạt `+0,084 m`), nguyên nhân là `Cyclist` đi trên vỉa hè cao hơn lòng đường nên không sửa thêm Z (chờ P3 mở xác minh Vòng 3 trên 2 box khác như `s03f49:p5` `pp_id=906` và `s03f21:p5` `pp_id=506`).
