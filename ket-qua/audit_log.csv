@@ -8,3 +8,11 @@ lo2,s05f28,p15,Truck,2,P2,Y,OK,,le,N,Truck 8.2m kích thước 4.35x1.93x1.55m b
 lo6,s01f43,p3,Car,2,P1,Y,E2,nang,lo,Y,Đáy box -1.43m cao hơn mặt đất -1.82m (+0.39m); hạ dz=-0.45m khớp mặt đường
 lo6,s01f56,p2,Cyclist,2,P1,Y,E2,nang,lo,Y,Đáy box -0.42m cao hơn mặt đất -1.26m (+0.84m); hạ dz=-0.45m đưa về nền chung
 lo6,s02f34,p7,Car,2,P1,Y,E2,nang,lo,Y,Đáy box -1.78m cao hơn mặt đất -2.30m (+0.52m); xác nhận L-Z toàn lô
+lo3,s01f33,p23,Cyclist,1,P2,Y,E6,chinh,le,N,"pp_id 802: box ma, thực tế là bụi cây, không có Cyclist"
+lo3,s03f45,p3,Cyclist,1,P2,Y,E6,chinh,le,N,"pp_id 957: box ma, không có Cyclist"
+lo3,s03f14,p25,Cyclist,1,P2,Y,E1,nang,lo,N,pp_id 787: camera thấy mũi tên box ngược hướng xe đạp di chuyển
+lo3,s01f33,p6,Cyclist,1,P2,Y,E6,chinh,le,N,"pp_id 882: box ma, thực tế là cây"
+lo3,s03f14,p17,Cyclist,1,P2,Y,E1,nang,lo,N,pp_id 101: camera thấy mũi tên box ngược hướng xe đạp di chuyển
+lo3,s01f33,p3,Cyclist,1,P2,Y,E1,nang,lo,N,"pp_id 439 (8.6 m, script không cờ): mũi tên box ngược hướng di chuyển -> lật cả class Cyclist, xác nhận L-YAW"
+lo4,s04f07,p6,Car,1,P2,Y,E3,nang,lo,N,"pp_id 156: box hụt, điểm LiDAR thò ra ngoài đầu xe"
+lo4,s04f27,p7,Car,1,P2,Y,E3,nang,lo,N,"pp_id 405: box hụt, không bao hết xe; xác nhận L-SIZE Car"

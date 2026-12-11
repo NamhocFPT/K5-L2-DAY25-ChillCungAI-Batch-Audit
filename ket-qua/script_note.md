@@ -23,11 +23,14 @@ Box rule thêm: `rule_points_outside` (E7: < 25 % điểm quanh box nằm trong 
 - **lo5 Pedestrian**: đáy − mặt đất = +0,49 m, 80 % box ngoài Bảng 4.3, nhưng chỉ 10 box và độ lệch tản mạn từ −0,45 đến +1,06 m (không phải một phép dịch chung) → coi là lỗi lẻ, không báo lỗi cả lô; ghi phiếu lỗi.
 - **lo4 Car** cũng cho phép dịch (−0,4; −0,1) tăng 21 % điểm: box bị co nhỏ nên dịch đi đâu cũng "ăn" thêm điểm. Không báo L-XY vì chỉ một class (Cyclist/Pedestrian lo4 ≈ 0 %).
 - **Tâm điểm LiDAR lệch tâm box ~0,9–1,2 m với Car ở mọi lô**: LiDAR chỉ thấy mặt gần của xe, đây là thiên lệch tự nhiên, nên không dùng độ lệch tâm thô mà dùng dò lưới số điểm.
+- **lo3 – box ma lẫn trong tín hiệu L-YAW** (mở box vòng 1, P2): trong 7 Cyclist bị đếm "ngược chiều Car", mở 5 thì **3 là box ma** (pp_id 802 bụi cây, 957, 882 cây; score 0,27–0,37) → E6, không có hướng thật. Bỏ 3 box này, tỉ lệ ngược còn 4/7 = 57 %, dưới ngưỡng 60 %: tín hiệu của script yếu hơn con số 70 %. Kết luận L-YAW vẫn đúng nhưng dựa vào camera, không dựa vào script (xem mục 3).
 
 ## 3. Thứ script không bắt được và cách nhóm bù bằng cách mở box
 
 - **Lật 180° của cả class Car**: PCA chỉ cho trục, không cho đầu/đuôi; so với Car hàng xóm cũng không thấy vì mọi Car cùng lật. Bù: mỗi lô mở 1–2 Car gần, xem camera trước/sau.
-- **L-YAW lo3 chỉ dựa trên 10 cặp Cyclist–Car**: mẫu nhỏ, cần mở ≥ 2 Cyclist bị cờ ngược trong lo3, xem ảnh camera để xác nhận trước khi xoay cả class.
+- **L-YAW lo3 chỉ dựa trên 10 cặp Cyclist–Car**: mẫu nhỏ. Đã bù bằng camera (vòng 1, P2, 6 lượt): 3 Cyclist thật đều có mũi tên box ngược hướng di chuyển (pp_id 787, 101 bị cờ; **439 không bị cờ**, 8,6 m). Box không bị cờ mà vẫn ngược → lật cả class Cyclist, xác nhận **L-YAW**. Thử sửa `--class Cyclist --dyaw 3.1416` (bản nháp `local/`): tỉ lệ ngược 70 % → 30 % (các lô khác trung vị 27 %), hết cảnh báo.
+- **Script không tách được box ma (E6) khỏi vật thật**: `rule_points` (< 5 điểm) không bắt được 3 Cyclist ma ở lo3 vì cây vẫn có 74–126 điểm. Bù: mở box + ghi phiếu lỗi; score thấp (< 0,4) là dấu hiệu nên ưu tiên mở.
+- **lo4 L-SIZE đã xác nhận trên 2 Car** (pp_id 156, 405: box hụt, điểm thò ra ngoài đầu xe). Hệ số co đo hai cách: so trung vị kích thước với lô khác (1,14 / 1,16 / 1,18) và so độ trải điểm LiDAR với box, Car ≤ 20 m (1,17 / 1,14 / 1,16) → dùng 1,16 cho cả ba cạnh, `--keep-base` vì đáy lo4 vẫn đúng (+0,09 m, lô khác 0,05–0,14). Thử sửa: Car 4,11 × 1,72 × 1,48 m, 53 % trong Bảng 4.3, E3 49 → 2 box, hết cảnh báo.
 - **Pedestrian, Truck, Bus** quá ít box (≤ 14) nên không bao giờ bị kết luận lỗi cả lô; lỗi của các class này phải tìm bằng QC/mở box.
 - **E4 sai class, E5 thiếu box, E8 occluded**: script không đo. Bù bằng QC ≥ 60 box và ghi phiếu lỗi.
 - **lo2** không có `pp_id`, `warn` và `score` (khác các lô còn lại), Car dài hơn (4,39 m so với 4,0 m) → có thể đến từ model/quy trình khác; so "với các lô khác cùng model" ở lô này kém tin cậy.
