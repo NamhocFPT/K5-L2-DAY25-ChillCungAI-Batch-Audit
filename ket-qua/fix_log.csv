@@ -1,1 +1,3 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,all,all,dx;dy,-0.35;0.35,L-XY cả 3 class lệch ngang đồng hướng xác nhận trên 3 box E7,220,E7=92 pts=30406 (+50.5% khi dịch),E7=55 pts=45760 (hết L-XY),chờ P3 Vòng 3
+lo6,all,all,dz,-0.45,L-Z toàn lô bay cao ~0.45m so với 5 lô khác xác nhận trên 3 box E2,192,E2=135 base-g Car=+0.518m Cyc=+0.555m pts=40497,E2=73 base-g Car=+0.068m Cyc=+0.105m pts=45884 (L-NONE),chờ P2 Vòng 3
