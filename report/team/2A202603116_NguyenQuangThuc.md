@@ -19,7 +19,7 @@
 | Lô của tôi ở vòng 1 (`lo6`) | Xác nhận lỗi hàng loạt L-Z: box Car và Cyclist bị nâng cao | Car +0.518 m, Cyclist +0.555 m; nhiều cờ E2; các box CVAT đều cho thấy đáy box cách mặt đất | Giữ phép hạ `dz=-0.45`, sau đó xác minh box khác trên bản sửa |
 | Lô của tôi ở vòng 2 (`lo5`) | Không thấy lỗi hệ thống; các box kiểm tra đều đúng | 5 box mở trên CVAT đều `OK`; script cũng báo L-NONE | Giữ pre-label gốc, không tạo `lo5_fixed.json` |
 | Lô của tôi ở vòng 3 (`lo3, lo4`) | Cả hai bản sửa đều đúng khi kiểm tra lại | `lo3`: hướng Cyclist khớp sau `dyaw=3.1416`; `lo4`: Car bao đúng vật thể sau scale 1.16 | Giữ hai file `_fixed.json` và chọn Release |
-| Một cảnh báo của script mà tôi cho là nhầm | `lo1` còn L-Z riêng Cyclist ở +0.314 m sau sửa | Chỉ vượt ngưỡng 0.30 m một chút; Car +0.084 m và Pedestrian +0.135 m vẫn ổn | Không áp dụng thêm dz cho cả lô; cần theo dõi riêng Cyclist |
+| Một cảnh báo của script mà tôi cho là nhầm | `lo1` ban đầu báo L-Z riêng Cyclist ở +0.314 m sau sửa | Chỉ vượt ngưỡng 0.30 m một chút do vỉa hè; Car +0.084 m, Pedestrian +0.135 m và đáy−điểm thấp bên trong box Cyclist là -0.048 m (về `L-NONE` sau khi nâng cấp rule) | Không áp dụng thêm dz cho cả lô; giữ `lo1_fixed.json` và Release (QC 14/14 OK) |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | Một Car trong `lo6` bị nâng cao rõ rệt so với mặt đất | Đáy box cao khoảng +0.52 m; sau `dz=-0.45` khe đáy về vùng khoảng 0.1 m | Xác nhận phép sửa theo lô thay vì sửa lẻ từng box |
 
 - **Một quyết định tôi đã đổi sau khi mở box (đưa vào slide 4):** Ban đầu cần giữ `lo6` ở trạng thái Hold để tránh phát hành box bị nâng cao. Sau khi kiểm các box và thấy cùng độ lệch theo trục Z, tôi giữ phép sửa `dz=-0.45` và chuyển lô sang Release sau xác minh.

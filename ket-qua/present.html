@@ -2,76 +2,379 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Day 25 · Batch Audit · ChillCungAI</title>
+  <title>Day 25 · Batch Audit · ChillCungAI (K5-L2)</title>
   <style>
-    :root{--ink:#102a43;--muted:#627d98;--blue:#147d92;--teal:#1fa6a6;--orange:#f2994a;--red:#c94c4c;--bg:#f5f8fa;--white:#fff}
-    *{box-sizing:border-box} body{margin:0;background:#dfe7ec;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-    .deck{max-width:1280px;margin:24px auto}.slide{width:1280px;min-height:720px;background:var(--bg);padding:58px 72px 44px;position:relative;overflow:hidden;page-break-after:always}.slide:last-child{page-break-after:auto}
-    .cover{background:linear-gradient(135deg,#0e2d43 0%,#126b7a 62%,#20a39f 100%);color:white;display:flex;flex-direction:column;justify-content:center}.cover:after{content:"";position:absolute;width:460px;height:460px;border:70px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:-100px}.kicker{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#8de0db;font-weight:bold}.cover h1{font-size:64px;line-height:1.04;max-width:830px;margin:20px 0 18px}.cover p{font-size:25px;max-width:760px;line-height:1.35;color:#d7f4f2}.cover .meta{margin-top:70px;font-size:18px;color:#bde8e5}.title{font-size:36px;line-height:1.1;margin:0 0 10px;color:var(--ink)}.subtitle{font-size:18px;color:var(--muted);margin:0 0 28px}.rule{height:5px;background:linear-gradient(90deg,var(--teal),var(--orange));width:100%;margin-bottom:28px}.grid2{display:grid;grid-template-columns:1.35fr .95fr;gap:28px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.panel{background:var(--white);border:1px solid #d7e2e8;border-radius:14px;padding:22px;box-shadow:0 4px 14px rgba(16,42,67,.06)}.panel h3{font-size:18px;margin:0 0 14px;color:var(--blue)}.big{font-size:54px;font-weight:800;color:var(--teal);line-height:1}.small{font-size:15px;color:var(--muted);line-height:1.45}.metric{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e5edf1;padding:12px 0}.metric:last-child{border-bottom:0}.metric b{font-size:25px}.metric span{color:var(--muted);font-size:14px}.bar{height:14px;background:#e6eef2;border-radius:10px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--teal);border-radius:10px}.bar.orange i{background:var(--orange)}.bar.red i{background:var(--red)}table{width:100%;border-collapse:collapse;font-size:16px;background:white;border-radius:12px;overflow:hidden}th{background:var(--ink);color:white;text-align:left;padding:12px}td{padding:12px;border-bottom:1px solid #e4edf1}tr:last-child td{border-bottom:0}.status{font-weight:bold;color:#157a62}.warn{font-weight:bold;color:#b75e1e}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{padding:18px;border-left:5px solid var(--teal);background:white;border-radius:8px}.step strong{display:block;font-size:20px;margin-bottom:8px}.quote{border-left:5px solid var(--orange);padding:18px 22px;background:#fff7ef;font-size:20px;line-height:1.4;margin-top:18px}.footer{position:absolute;bottom:18px;left:72px;right:72px;border-top:1px solid #d5e0e6;padding-top:10px;color:#78909c;font-size:12px;display:flex;justify-content:space-between}.cover .footer{color:#bde8e5;border-color:rgba(255,255,255,.25)}.tag{display:inline-block;padding:7px 11px;border-radius:20px;background:#e3f4f1;color:#147d92;font-weight:bold;font-size:13px;margin:3px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:14px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dot.o{background:var(--orange)}.dot.r{background:var(--red)}
-    @media(max-width:1300px){.deck{margin:0}.slide{width:100%;min-height:100vh;height:auto}.cover h1{font-size:48px}}
-    @media print{body{background:white}.deck{margin:0}.slide{width:100vw;height:100vh;min-height:0;padding:5vh 6vw 4vh}.footer{left:6vw;right:6vw}}
+    @page { size: 1280px 720px; margin: 0; }
+    :root {
+      --ink: #0f2942; --muted: #526b82; --blue: #125d7d; --teal: #179c99;
+      --orange: #d97706; --red: #c53030; --green: #157a55; --bg: #f4f7fa; --white: #ffffff;
+      --border: #d5e1ea;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; background: #dfe7ee; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: var(--ink); }
+    .deck { width: 1280px; margin: 0 auto; }
+    .slide {
+      width: 1280px; height: 720px; background: var(--bg);
+      padding: 36px 52px 34px; position: relative; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .kicker { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+    .badge { font-size: 12px; font-weight: 700; color: var(--blue); background: #e1f2f5; padding: 4px 10px; border-radius: 14px; }
+    .title { font-size: 30px; line-height: 1.15; margin: 0 0 6px; color: var(--ink); font-weight: 800; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+    .rule { height: 4px; background: linear-gradient(90deg, var(--teal) 0%, var(--blue) 55%, var(--orange) 100%); margin-bottom: 18px; border-radius: 2px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid2w { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 18px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; }
+    .panel h3 { font-size: 15px; margin: 0 0 10px; color: var(--blue); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 36px; font-weight: 800; color: var(--teal); line-height: 1.05; }
+    .kpi-val.orange { color: var(--orange); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.ink { color: var(--ink); }
+    code { font-family: Consolas, monospace; font-size: 0.92em; background: #edf3f8; padding: 1px 4px; border-radius: 4px; color: #0f3a54; } th code { background: rgba(255,255,255,0.16); color: #fff; }
+    .small { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .body { font-size: 13.5px; color: var(--ink); line-height: 1.42; margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    th { background: var(--ink); color: #fff; text-align: left; padding: 8px 10px; font-weight: 700; font-size: 12.5px; }
+    td { padding: 7.5px 10px; border-bottom: 1px solid #e6eef4; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-weight: 700; font-size: 11.5px; }
+    .pill-err { background: #fdecec; color: var(--red); }
+    .pill-ok { background: #e3f6ee; color: var(--green); }
+    .pill-warn { background: #fef3e2; color: var(--orange); }
+    .bar-row { display: grid; grid-template-columns: 56px 1fr 78px; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+    .bar-track { height: 14px; background: #e6eef4; border-radius: 8px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--teal); border-radius: 8px; }
+    .bar-fill.orange { background: var(--orange); }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.green { background: var(--green); }
+    ul.clean { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.44; }
+    ul.clean li { margin-bottom: 6px; }
+    .callout { border-left: 4px solid var(--orange); background: #fff8ee; padding: 11px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.4; }
+    .callout.teal { border-left-color: var(--teal); background: #edf9f8; }
+    .callout.red { border-left-color: var(--red); background: #fdf2f2; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .flow-step { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 10px; padding: 12px 14px; }
+    .flow-step.s2 { border-top-color: var(--blue); }
+    .flow-step.s3 { border-top-color: var(--orange); }
+    .flow-step.s4 { border-top-color: var(--green); }
+    .flow-num { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .flow-title { font-size: 15px; font-weight: 800; color: var(--ink); margin: 4px 0 6px; }
+    .footer {
+      position: absolute; bottom: 16px; left: 52px; right: 52px;
+      border-top: 1px solid var(--border); padding-top: 8px;
+      font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between;
+    }
+    @media print { html, body { background: #fff; } .deck { margin: 0; } }
   </style>
 </head>
 <body>
 <main class="deck">
-  <section class="slide cover">
-    <div class="kicker">Day 25 · Batch audit</div>
-    <h1>Từ cảnh báo cả lô đến quyết định Release</h1>
-    <p>Nhóm ChillCungAI kiểm tra 6 lô pre-label, sửa các lỗi có tính hệ thống và xác minh lại bằng QC độc lập.</p>
-    <div class="meta">K5-L2 · 6 lô · ngân sách mở box T4: 40 lượt · QC T6: 60 box</div>
-    <div class="footer"><span>ChillCungAI</span><span>01 / 05</span></div>
-  </section>
 
+  <!-- SLIDE 1: LÔ HỎNG VÀ SỐ LIỆU -->
   <section class="slide">
-    <h2 class="title">Bốn cảnh báo hệ thống, bốn cách xử lý</h2>
-    <p class="subtitle">Script sàng lọc theo độ lệch mặt đất, kích thước, dịch ngang và yaw; CVAT dùng để xác nhận trước khi sửa.</p>
+    <div class="hdr">
+      <div class="kicker">Slide 1 · Lô hỏng và số liệu · Nhóm ChillCungAI (K5-L2)</div>
+      <div class="badge">6 lô · 36 frame · 1 092 box</div>
+    </div>
+    <h1 class="title">4 lô mắc lỗi cả lô đã được sửa dứt điểm về L-NONE; 2 lô sạch</h1>
+    <p class="subtitle">Đối chiếu trước → sau sửa (<code>batch_report.json</code> → <code>batch_report_sau_sua.json</code>) và bằng chứng khoảng cách tách biệt lỗi quy trình với lỗi model.</p>
     <div class="rule"></div>
+
     <table>
-      <thead><tr><th>Lô</th><th>Cảnh báo</th><th>Bằng chứng chính</th><th>Xử lý</th></tr></thead>
+      <thead>
+        <tr>
+          <th style="width:6%">Lô</th>
+          <th style="width:11%">Lỗi ban đầu</th>
+          <th style="width:28%">Số liệu trước sửa (<code>batch_report.json</code>)</th>
+          <th style="width:23%">Phép sửa (<code>fix_lot.py</code>)</th>
+          <th style="width:32%">Số liệu sau sửa (<code>batch_report_sau_sua.json</code>)</th>
+        </tr>
+      </thead>
       <tbody>
-        <tr><td><b>lo1</b></td><td><span class="warn">L-XY</span></td><td>Car +46%, Cyclist +71%, Pedestrian +244% điểm khi dịch ngược</td><td>dx=-0.35, dy=+0.35</td></tr>
-        <tr><td><b>lo3</b></td><td><span class="warn">L-YAW</span></td><td>Cyclist ngược hướng Car 7/10 = 70%; có 3 box ma</td><td>dyaw=3.1416, bỏ 3 box ma</td></tr>
-        <tr><td><b>lo4</b></td><td><span class="warn">L-SIZE</span></td><td>Car 3.54×1.49×1.27 m; 0% trong Bảng 4.3</td><td>Scale L/W/H = 1.16</td></tr>
-        <tr><td><b>lo6</b></td><td><span class="warn">L-Z</span></td><td>Đáy box cao: Car +0.518 m, Cyclist +0.555 m</td><td>dz=-0.45</td></tr>
+        <tr>
+          <td><b>lo1</b></td>
+          <td><span class="pill pill-err">L-XY</span></td>
+          <td>3 class cùng lệch <code>(-0,4; +0,4)</code>: tăng điểm Car +46%, Cyc +71%, Ped +244%; <b>92 cờ E7</b></td>
+          <td>Toàn lô (220 box): <code>dx=-0.35, dy=+0.35</code></td>
+          <td><span class="pill pill-ok">L-NONE</span> E7 <b>92 → 55</b> (−40,2%), tổng điểm LiDAR <b>30 406 → 45 760 (+50,5%)</b></td>
+        </tr>
+        <tr>
+          <td><b>lo3</b></td>
+          <td><span class="pill pill-err">L-YAW</span></td>
+          <td>Cyclist ngược Car <b>7/10 = 70%</b> (lô khác 27%); camera xác nhận 3 thật ngược 180° + 3 box ma</td>
+          <td>Cyclist (38 box): <code>dyaw=3.1416</code> + xóa 3 box ma E6</td>
+          <td><span class="pill pill-ok">L-NONE</span> Tỉ lệ ngược <b>70% → 43%</b> (3/7), 183 → 180 box, <code>ti_le_E6=0,022</code></td>
+        </tr>
+        <tr>
+          <td><b>lo4</b></td>
+          <td><span class="pill pill-err">L-SIZE</span></td>
+          <td>Car <b>3,54×1,49×1,27 m</b>, <b>0%</b> trong Bảng 4.3, <b>49 cờ E3</b> (Cyclist 97% bình thường)</td>
+          <td>Car (135 box): <code>scale=1.16</code> + <code>--keep-base</code></td>
+          <td><span class="pill pill-ok">L-NONE</span> Car <b>4,11×1,72×1,48 m</b>, trong bảng <b>0% → 53%</b>, E3 <b>49 → 2</b> (−95,9%)</td>
+        </tr>
+        <tr>
+          <td><b>lo6</b></td>
+          <td><span class="pill pill-err">L-Z</span></td>
+          <td>Đáy−đất: Car <b>+0,518 m</b> (n=117), Cyc <b>+0,555 m</b> (n=56), <b>135 cờ E2</b></td>
+          <td>Toàn lô (192 box): <code>dz=-0.45</code></td>
+          <td><span class="pill pill-ok">L-NONE</span> Car <b>+0,068 m</b>, Cyc <b>+0,105 m</b>, E2 <b>135 → 73</b> (−45,9%), điểm <b>+13,3%</b></td>
+        </tr>
+        <tr>
+          <td><b>lo2, lo5</b></td>
+          <td><span class="pill pill-ok">L-NONE</span></td>
+          <td>lo2: cờ thấp nhất (E2 13,2%, E6 0,9%), thiếu <code>pp_score</code>; lo5: Car/Cyc chuẩn, Ped n=10 tản mạn</td>
+          <td>Giữ nguyên pre-label gốc</td>
+          <td><span class="pill pill-ok">L-NONE</span> 4 box lo2 & 5 box lo5 mở CVAT đều OK; lỗi lẻ Ped/E6 lập phiếu <b>TK-5</b></td>
+        </tr>
       </tbody>
     </table>
-    <div class="grid3" style="margin-top:26px"><div class="panel"><h3>Không cảnh báo</h3><div class="big">2</div><div class="small">lo2 và lo5 giữ nguyên pre-label</div></div><div class="panel"><h3>File sau sửa</h3><div class="big">4</div><div class="small">lo1, lo3, lo4, lo6</div></div><div class="panel"><h3>Quyết định</h3><div class="big">6/6</div><div class="small">Release theo QC và bằng chứng sau sửa</div></div></div>
-    <div class="footer"><span>Nguồn: batch_report.json, fix_log.csv, batch_report_sau_sua.json</span><span>02 / 05</span></div>
-  </section>
 
-  <section class="slide">
-    <h2 class="title">Các phép sửa làm chỉ số trở về vùng bình thường</h2>
-    <p class="subtitle">So sánh trước và sau sửa cho thấy lỗi hệ thống giảm, trong khi kiểm tra trực tiếp không phát hiện lỗi mới.</p>
-    <div class="rule"></div>
-    <div class="grid2">
-      <div class="panel"><h3>lo6 · đáy box so với mặt đất</h3><div class="metric"><span>Car trước → sau</span><b>+0.518 → +0.068 m</b></div><div class="bar red"><i style="width:86%"></i></div><div class="metric"><span>Cyclist trước → sau</span><b>+0.555 → +0.105 m</b></div><div class="bar orange"><i style="width:81%"></i></div><p class="small">E2 giảm 135 → 73; điểm LiDAR trong box tăng 40,497 → 45,884. Hai box khác được P2 xác minh sau sửa.</p></div>
-      <div class="panel"><h3>lo4 · kích thước Car</h3><div class="metric"><span>Car trong Bảng 4.3</span><b>0% → 53%</b></div><div class="bar"><i style="width:53%"></i></div><div class="metric"><span>E3</span><b>49 → 2</b></div><div class="bar orange"><i style="width:12%"></i></div><p class="small">Giữ đáy box vì độ cao đáy vẫn đúng; chỉ scale ba cạnh theo hệ số 1.16.</p></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="callout teal">
+        <b>Dấu vân tay theo khoảng cách (4 lô có tọa độ):</b> Ở 3 lô lỗi hình học, cờ lỗi phủ đều ngay vùng gần <code>&lt; 15 m</code> (<b>lo1 Car 52%</b>, <b>lo4 Car 64%</b>, <b>lo6 Car 91%</b>). Ngược lại, ở <b>lo3 Car</b> (nền model tự nhiên), tỉ lệ cờ tăng gần 3× theo cự ly: <b>16% (&lt;15 m) → 21% (15–30 m) → 45% (30–50 m)</b>.
+      </div>
+      <div class="callout">
+        <b>Mốc đối chiếu T1 (<code>s01f01</code> vs Day 24 v1):</b> Sửa pre-label tốn <b>8,4 công</b> so với <b>28,0 công</b> vẽ mới (<b>tiết kiệm 70,0%</b>); <b>12/12 Car</b> <code>pp_score ≥ 0,80</code> khớp 100%, trong khi 7 vật bỏ sót (E5) chiếm <b>83,3%</b> công còn lại.
+      </div>
     </div>
-    <div class="grid2" style="margin-top:22px"><div class="panel"><h3>lo3 · hướng Cyclist</h3><div class="metric"><span>Tỷ lệ ngược hướng</span><b>70% → 43%</b></div><p class="small">Camera xác nhận ba Cyclist thật và loại ba box ma trước khi giữ phép lật yaw.</p></div><div class="panel"><h3>lo1 · dịch ngang</h3><div class="metric"><span>Điểm trong box</span><b>+50.5%</b></div><p class="small">Phép dịch (-0.35, +0.35) được giữ; cảnh báo Cyclist L-Z còn lại chỉ vượt ngưỡng 0.014 m và được xem là tín hiệu biên.</p></div></div>
-    <div class="footer"><span>Nguồn: fix_log.csv, batch_report.json, batch_report_sau_sua.json</span><span>03 / 05</span></div>
-  </section>
 
-  <section class="slide">
-    <h2 class="title">QC độc lập không tìm thấy lỗi lặp lại</h2>
-    <p class="subtitle">Nhóm rút mẫu bằng seed ChillCungAI trên phiên bản file cuối và kiểm đủ 60 box trong bán kính ngang 50 m.</p>
-    <div class="rule"></div>
-    <div class="grid2">
-      <div class="panel"><h3>Phân bổ mẫu QC</h3><table><thead><tr><th>Lô</th><th>Số box</th><th>Kết quả</th></tr></thead><tbody><tr><td>lo1</td><td>14</td><td class="status">14/14 OK</td></tr><tr><td>lo2</td><td>10</td><td class="status">10/10 OK</td></tr><tr><td>lo3</td><td>9</td><td class="status">9/9 OK</td></tr><tr><td>lo4</td><td>10</td><td class="status">10/10 OK</td></tr><tr><td>lo5</td><td>9</td><td class="status">9/9 OK</td></tr><tr><td>lo6</td><td>8</td><td class="status">8/8 OK</td></tr></tbody></table></div>
-      <div class="panel"><h3>Đọc kết quả</h3><div class="big">60/60</div><p class="small">box hợp lệ sau khi cập nhật hash theo các file cuối của lo3 và lo4.</p><div class="metric"><span>Lỗi nặng</span><b>0</b></div><div class="metric"><span>Lỗi chính</span><b>0</b></div><div class="metric"><span>Khuyến nghị script</span><b>6 Release</b></div><div class="legend"><span><i class="dot"></i>OK</span><span><i class="dot o"></i>đã sửa</span><span><i class="dot r"></i>cảnh báo cần giải thích</span></div></div>
+    <div class="footer">
+      <span>Nguồn: ket-qua/batch_report.json, flags.csv, fix_log.csv, batch_report_sau_sua.json, prelabel_report.md</span>
+      <span>ChillCungAI · 01 / 05</span>
     </div>
-    <div class="quote">QC không thay thế bằng chứng T4: QC trả lời “bản cuối có còn lỗi lặp lại không”, còn audit_log ghi những box nhóm đã mở để xác nhận nguyên nhân và phép sửa.</div>
-    <div class="footer"><span>Nguồn: qc.csv và scripts/qc_sample.py summary</span><span>04 / 05</span></div>
   </section>
 
+  <!-- SLIDE 2: NGÂN SÁCH ĐÃ DÙNG -->
   <section class="slide">
-    <h2 class="title">Quyết định cuối: Release cả 6 lô, ghi rõ phần còn bỏ sót</h2>
-    <p class="subtitle">Nhóm giữ quyết định Release sau sửa; điều kiện đi kèm là tiếp tục theo dõi cảnh báo biên ở lo1.</p>
+    <div class="hdr">
+      <div class="kicker">Slide 2 · Ngân sách đã dùng · Canh ngân sách ≤ 40 lượt soi</div>
+      <div class="badge">35 / 40 lượt đã dùng · Còn dư 5 lượt</div>
+    </div>
+    <h1 class="title">Dùng 35/40 lượt soi có mục tiêu — không vượt ngân sách, đủ bằng chứng 6 lô</h1>
+    <p class="subtitle">Tổng hợp trực tiếp từ <code>scripts/audit_report.py ket-qua/audit_log.csv</code> (mọi thay đổi phân bổ so với kế hoạch gốc đều ghi tại Mục 5 <code>audit_plan.md</code>).</p>
     <div class="rule"></div>
-    <div class="grid2"><div class="panel"><h3>Quyết định</h3><div class="grid3"><div><div class="big">6</div><div class="small">lô Release</div></div><div><div class="big">4</div><div class="small">lô có bản sửa</div></div><div><div class="big">2</div><div class="small">lô giữ nguyên</div></div></div><p class="small" style="margin-top:22px">lo1, lo3, lo4 và lo6 dùng file `_fixed.json`. lo2 và lo5 dùng pre-label gốc.</p></div><div class="panel"><h3>Điều nhóm bỏ sót</h3><p style="font-size:20px;line-height:1.45">Script không tự phân biệt hoàn hảo box ma với vật thật. Ở lo3, ba Cyclist bị đếm trong tín hiệu yaw thực ra là cây/bụi cây; camera là bước xác nhận bắt buộc.</p></div></div>
-    <div class="timeline"><div class="step"><strong>Giữ phép sửa</strong><span class="small">Khi chỉ số sau sửa cải thiện và box khác xác nhận hình học đúng.</span></div><div class="step"><strong>Release</strong><span class="small">Khi batch không còn lỗi hệ thống đáng tin cậy và QC không có lỗi lặp lại.</span></div><div class="step"><strong>Theo dõi</strong><span class="small">lo1 còn L-Z Cyclist ở +0.314 m, sát ngưỡng và cần người kiểm tra nếu tiếp tục.</span></div></div>
-    <div class="footer"><span>Nguồn: decision.md, diagnosis.json, group_report.md</span><span>05 / 05</span></div>
+
+    <div class="grid4" style="margin-bottom:14px">
+      <div class="panel"><div class="small">Tổng lượt mở (<code>opened=Y</code>)</div><div class="kpi-val">35 / 40</div><div class="small">Đạt kế hoạch ≤ 40 (87,5%)</div></div>
+      <div class="panel"><div class="small">Ngân sách dự phòng còn lại</div><div class="kpi-val green">5 lượt</div><div class="small">Không bị trừ điểm vượt mức</div></div>
+      <div class="panel"><div class="small">Lỗi xác nhận đã khắc phục</div><div class="kpi-val ink">19 / 19</div><div class="small">100% lỗi mở đều <code>fixed=Y</code></div></div>
+      <div class="panel"><div class="small">QC độc lập T6 (không tính vào 40)</div><div class="kpi-val orange">60 / 60</div><div class="small">Tất cả lô ≥ 8 box, 100% OK</div></div>
+    </div>
+
+    <div class="grid2w">
+      <div class="panel">
+        <h3>Phân bổ 35 lượt mở theo từng lô (Thực tế vs Kế hoạch)</h3>
+        <div class="bar-row"><b>lo6</b><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span><b>10</b> / KH 7</span></div>
+        <div class="bar-row"><b>lo3</b><div class="bar-track"><div class="bar-fill orange" style="width:80%"></div></div><span><b>8</b> / KH 6</span></div>
+        <div class="bar-row"><b>lo5</b><div class="bar-track"><div class="bar-fill blue" style="width:50%"></div></div><span><b>5</b> / KH 6</span></div>
+        <div class="bar-row"><b>lo1</b><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span><b>4</b> / KH 7</span></div>
+        <div class="bar-row"><b>lo2</b><div class="bar-track"><div class="bar-fill green" style="width:40%"></div></div><span><b>4</b> / KH 8</span></div>
+        <div class="bar-row"><b>lo4</b><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span><b>4</b> / KH 6</span></div>
+        <p class="small" style="margin-top:10px"><b>Lý do điều chuyển dự phòng (ghi 16:40 ở <code>audit_plan.md</code>):</b> Tăng lượt cho <b>lo3 (8)</b> để xem camera tách 3 box ma bụi cây khỏi 3 Cyclist thật; tăng cho <b>lo6 (10)</b> để kiểm kỹ view bên và xác minh Vòng 3 (<code>pp_id 500, 558</code>). Giảm lượt ở <b>lo2 (4)</b> & <b>lo4 (4)</b> khi 2–3 box đầu đã đồng nhất rõ.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Phân bổ theo vai & mục tiêu từng lượt</h3>
+        <table style="margin-bottom:10px">
+          <thead><tr><th>Vai</th><th>Lượt</th><th>Phạm vi mở CVAT & đối soát</th></tr></thead>
+          <tbody>
+            <tr><td><b>P1</b></td><td><b>9</b></td><td>lo1 (3 E7), lo2 (3 OK), lo6 V2 (3 E2)</td></tr>
+            <tr><td><b>P2</b></td><td><b>12</b></td><td>lo3 (3 E1 + 3 E6), lo4 (2 E3), lo6 V3 (2 OK), lo1/lo2 (2 OK)</td></tr>
+            <tr><td><b>P4</b></td><td><b>14</b></td><td>lo6 V1 (5 E2), lo5 V2 (5 OK), lo3/lo4 V3 (4 OK)</td></tr>
+            <tr><td><b>P3</b></td><td><i>Điều phối</i></td><td>Canh ngân sách <code>audit_report.py</code>, đồng bộ <code>fixed=Y</code>, phân tích khoảng cách & T5 (<code>TK-2..5</code>)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout teal" style="font-size:12.5px">
+          <b>Hiệu suất phát hiện:</b> Chỉ cần <b>35 lượt</b> (3,2% tổng 1 092 box) đã chẩn đoán đúng 4/4 lỗi cả lô và sửa hàng loạt <b>585 box</b> (<code>lo1, lo3, lo4, lo6</code>) + loại 3 box ma.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Nguồn: ket-qua/audit_log.csv, audit_plan.md (Mục 3 & Mục 5), scripts/audit_report.py</span>
+      <span>ChillCungAI · 02 / 05</span>
+    </div>
   </section>
+
+  <!-- SLIDE 3: SCRIPT CẢNH BÁO ĐÚNG VÀ NHẦM CHỖ NÀO -->
+  <section class="slide">
+    <div class="hdr">
+      <div class="kicker">Slide 3 · Đánh giá script <code>src/batch_checks.py</code></div>
+      <div class="badge">6 batch rules · 4 box rules · 783 cờ</div>
+    </div>
+    <h1 class="title">Script bắt trúng 4/4 lô lỗi — nhưng cần mắt người gỡ 4 bẫy nhầm</h1>
+    <p class="subtitle">Đối chiếu hiệu năng từng quy tắc (<code>script_note.md</code>), các cảnh báo nhầm đã phát hiện và điểm mù phải bù bằng camera/CVAT.</p>
+    <div class="rule"></div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3>1. Cảnh báo ĐÚNG (Precision 4/4 trên 6 lô)</h3>
+        <ul class="clean">
+          <li><b><code>batch_rule_xy</code> → lo1 (<code>L-XY</code>):</b> Dò lưới ±0,8 m tìm vector đồng hướng trên cả 3 class (<code>-0,4; +0,4</code>), tăng điểm +46% / +71% / +244% (5 lô khác ≈ 0%). Vượt trội hơn đo tâm điểm thô (vốn luôn lệch tự nhiên 0,9–1,2 m vì LiDAR chỉ thấy mặt gần).</li>
+          <li><b><code>batch_rule_size</code> → lo4 (<code>L-SIZE</code>):</b> Trung vị Car <code>3,54×1,49×1,27 m</code>, 0% trong Bảng 4.3, 49 cờ E3 — tách biệt rõ với 5 lô khác (51–69%) và với Cyclist cùng lô (97%).</li>
+          <li><b><code>batch_rule_base</code> → lo6 (<code>L-Z</code>):</b> Dùng mặt đất cục bộ <code>ctx.ground_z</code> + yêu cầu <code>n ≥ 20</code>, bắt đúng Car <code>+0,518 m</code>, Cyclist <code>+0,555 m</code>, 135 cờ E2.</li>
+          <li><b><code>batch_rule_yaw_cyclist</code> → lo3 (<code>L-YAW</code>):</b> Đưa tín hiệu 7/10 = 70% (lô khác 27%) dẫn tới mở camera xác nhận lật 180° cả class Cyclist.</li>
+          <li><b>Không báo nhầm <code>lo2</code> và <code>lo5</code> (<code>L-NONE</code>).</b></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>2. Cảnh báo NHẦM đã phát hiện & khắc phục</h3>
+        <ul class="clean">
+          <li><b>Bẫy 1 — <code>lo1 Cyclist</code> bị báo <code>L-Z</code> sau sửa (<code>+0,314 m</code>):</b> Vòng mặt đất 0–4 m nằm dưới lòng đường thấp hơn vỉa hè. <i>Cách sửa rule:</i> thêm đo <code>base_minus_diem_thap</code> (đáy − điểm thấp nhất <b>trong box</b> = <code>-0,048 m</code>) → loại sạch cảnh báo giả, <code>lo1</code> về <code>L-NONE</code>.</li>
+          <li><b>Bẫy 2 — <code>lo3</code> lẫn 3 box ma bụi cây trong <code>L-YAW</code>:</b> <code>rule_points</code> (&lt; 5 điểm) không bắt được <code>pp_id 802, 957, 882</code> (cây có <b>74–126 điểm</b>, <code>score 0,27–0,37</code>), làm phồng tín hiệu từ <b>4/7 (57%) → 7/10 (70%)</b>.</li>
+          <li><b>Bẫy 3 — <code>lo5 Pedestrian</code> (<code>+0,494 m</code>, 80% ngoài bảng):</b> Chỉ 10 box và lệch tản mạn từ <code>-0,45</code> đến <code>+1,06 m</code> → lỗi lẻ model, không phải lỗi cả lô nhờ <code>MIN_N = 20</code>.</li>
+          <li><b>Bẫy 4 — <code>lo4 Car</code> dịch giả <code>(-0,4; -0,1)</code> (+21% điểm):</b> Do box bị co nhỏ nên dịch đâu cũng ăn thêm điểm; đã chặn nhờ yêu cầu ≥ 2 class đồng hướng.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3>3. Điểm mù script KHÔNG bắt được và cách nhóm bù</h3>
+      <div class="grid3">
+        <div class="small"><b>Car lật 180° đồng loạt:</b> PCA chỉ đo trục chính (bắt xoay ~90°, không phân biệt đầu–đuôi). <b>Bù:</b> mở camera xem đầu–đuôi Car gần ở từng lô (lo2, lo4, lo6).</div>
+        <div class="small"><b>E4 sai class, E5 thiếu box, E8 occluded:</b> Script chỉ kiểm 4 mã E2/E3/E6/E7 trên box có sẵn. <b>Bù:</b> mẫu mở T4 (35 lượt) + QC độc lập 60 box và phiếu lỗi T5.</div>
+        <div class="small"><b>Class ít mẫu (<code>n &lt; 20</code>) & nguồn <code>lo2</code>:</b> Pedestrian (5–14), Truck (11), Bus (4) không đủ cỡ mẫu thống kê; <code>lo2</code> thiếu <code>pp_score</code>. <b>Bù:</b> kiểm trực quan Truck/Bus và ghi vào <code>TK-5</code>.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Nguồn: src/batch_checks.py, ket-qua/script_note.md, ket-qua/batch_report.json, ket-qua/batch_report_sau_sua.json</span>
+      <span>ChillCungAI · 03 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: QUYẾT ĐỊNH, NGUYÊN NHÂN GỐC, ĐIỀU BỎ SÓT & LÝ DO GIỮ QUYẾT ĐỊNH -->
+  <section class="slide">
+    <div class="hdr">
+      <div class="kicker">Slide 4 · Quyết định cuối, nguyên nhân gốc & phản biện</div>
+      <div class="badge">QC seed "ChillCungAI" · 60/60 OK · 6/6 Release</div>
+    </div>
+    <h1 class="title">Giữ Release 6/6 lô sau sửa — minh bạch điều bỏ sót & quyết định đã đổi</h1>
+    <p class="subtitle">Quyết định áp dụng trên tệp cuối (<code>diagnosis.json</code>), giữ nguyên từ <code>lock-d25</code> đến <code>submit-d25</code> nhờ bằng chứng định lượng và QC độc lập.</p>
+    <div class="rule"></div>
+
+    <div class="grid2w">
+      <div>
+        <table>
+          <thead>
+            <tr><th>Lô</th><th>Phán quyết</th><th>Nguyên nhân gốc</th><th>QC T6</th><th>Tệp cuối (<code>final_file</code>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>lo1</b></td><td><span class="pill pill-ok">Release</span></td><td><code>quy trình</code> (<code>L-XY</code>)</td><td><b>14/14 OK</b></td><td><code>lo1_fixed.json</code></td></tr>
+            <tr><td><b>lo2</b></td><td><span class="pill pill-ok">Release</span></td><td>— <em>(khác nguồn)</em></td><td><b>10/10 OK</b></td><td><em>(prelabel gốc)</em></td></tr>
+            <tr><td><b>lo3</b></td><td><span class="pill pill-ok">Release</span></td><td><code>quy trình</code> + <code>model</code></td><td><b>9/9 OK</b></td><td><code>lo3_fixed.json</code></td></tr>
+            <tr><td><b>lo4</b></td><td><span class="pill pill-ok">Release</span></td><td><code>quy trình</code> (<code>L-SIZE</code>)</td><td><b>10/10 OK</b></td><td><code>lo4_fixed.json</code></td></tr>
+            <tr><td><b>lo5</b></td><td><span class="pill pill-ok">Release</span></td><td>— <em>(lỗi lẻ <code>model</code>)</em></td><td><b>9/9 OK</b></td><td><em>(prelabel gốc)</em></td></tr>
+            <tr><td><b>lo6</b></td><td><span class="pill pill-ok">Release</span></td><td><code>quy trình</code> (<code>L-Z</code>)</td><td><b>8/8 OK</b></td><td><code>lo6_fixed.json</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="panel" style="margin-top:12px">
+          <h3>Quyết định nhóm ĐÃ ĐỔI sau khi mở box (P1–P4)</h3>
+          <ul class="clean" style="font-size:12.5px">
+            <li><b>lo3 (P2, P3):</b> Định giữ <b>Hold</b> vì xóa 3 box ma làm tỉ lệ script tụt dưới 60% (4/7 = 57%); nhưng camera thấy <b>3/3 Cyclist thật</b> (kể cả <code>pp_id=439</code> không bị cờ) ngược 180° → đổi sang sửa <b>L-YAW</b> & Release.</li>
+            <li><b>lo1 (P1, P3, P4):</b> Định cân nhắc hạ thêm Z khi thấy cờ biên Cyclist <code>+0,314 m</code>; sau khi đo điểm thấp trong box (<code>-0,048 m</code>) → đổi sang <b>không hạ Z</b> để bảo vệ 142 Car đang chuẩn.</li>
+            <li><b>lo6 (P2, P4):</b> Định hạ thêm từ <code>-0,45</code> xuống <code>-0,52 m</code>; mở Vòng 3 (<code>pp_id 500, 558</code>) thấy khe đáy đã về <code>0,12–0,15 m</code> và nóc khớp xe → giữ nguyên <code>-0,45 m</code> tránh cắt nóc xe.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="callout red" style="margin-bottom:12px">
+          <b style="color:var(--red)">ĐIỀU TÔI BỎ SÓT:</b>
+          <ul class="clean" style="margin-top:6px; font-size:12.5px">
+            <li><b>Box ma nhiều điểm LiDAR:</b> <code>rule_points &lt; 5</code> bỏ sót 3 bụi cây (74–126 điểm, score 0,27–0,37) ở <b>lo3</b>, làm nhiễu chỉ số yaw ban đầu.</li>
+            <li><b>Vùng chưa quét hết:</b> Chưa đánh giá box <code>&gt; 50 m</code>, chưa tách 3 dải cự ly cho 2 lô <code>L-NONE</code> (<code>lo2</code>, <code>lo5</code>) khi không có <code>_fixed.json</code>, và chưa kiểm toàn bộ lỗi <code>E4/E5/E8</code> ngoài 95 box đã xem (35 T4 + 60 QC).</li>
+            <li><b>Ngưỡng đặt sau khi nhìn 6 lô:</b> Có nguy cơ khớp riêng bộ dữ liệu này nếu đưa sang lô mới.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Vì sao GIỮ nguyên 6/6 Release (không đổi quyết định)</h3>
+          <ul class="clean" style="font-size:12.5px">
+            <li><b>100% hết cảnh báo cả lô:</b> Cả <b>6/6 lô</b> đều đạt <code>L-NONE</code> trong <code>batch_report_sau_sua.json</code>.</li>
+            <li><b>Giảm lỗi mạnh & khớp dung sai:</b> E7 <code>92→55</code>, E3 <code>49→2</code>, E2 <code>135→73</code>, yaw ngược <code>70%→43%</code>; mọi tham số đều xác minh trên box mới (<code>OK</code>).</li>
+            <li><b>QC độc lập 60/60 OK:</b> 0 lỗi <code>nang</code>, 0 lỗi <code>chinh</code> lặp, đủ <code>≥ 8</code> box/lô, <code>lot_sha256</code> khớp bản cuối.</li>
+            <li><b>Lỗi lẻ đã cách ly:</b> 5 phiếu <b>TK-1..TK-5</b> chuyển đủ lỗi nền (<code>E5/E6/Pedestrian</code>) cho đội model.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Nguồn: ket-qua/decision.md, diagnosis.json, qc.csv, audit_log.csv, report/team/group_report.md</span>
+      <span>ChillCungAI · 04 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: MỘT BÀI HỌC VỀ VIỆC TIN KẾT QUẢ CỦA MODEL -->
+  <section class="slide">
+    <div class="hdr">
+      <div class="kicker">Slide 5 · Bài học cốt lõi · Tin model có kiểm chứng</div>
+      <div class="badge">Từ dữ liệu T1–T6 → Nguyên tắc vận hành</div>
+    </div>
+    <h1 class="title">Pre-label tiết kiệm 70% công — nhưng tin mù 1 chỉ số có thể làm hỏng cả lô</h1>
+    <p class="subtitle">Bài học thực chiến về ranh giới giữa tự động hóa bằng PointPillars / script và xác minh bằng mắt người.</p>
+    <div class="rule"></div>
+
+    <div class="grid3">
+      <div class="panel">
+        <h3>Khi nào TIN được model?</h3>
+        <div class="kpi-val green">12 / 12</div>
+        <p class="body" style="margin-top:6px">Trên T1 (<code>s01f01</code>), <b>100% Car có <code>pp_score ≥ 0,80</code></b> trong 50 m khớp nguyên bản Day 24 v1, giúp tiết kiệm <b>70,0% công vẽ</b> (<code>8,4</code> vs <code>28,0</code> công). Model ổn định nhất ở vật thể lớn, gần <code>&lt; 15 m</code>, điểm LiDAR dày.</p>
+      </div>
+      <div class="panel">
+        <h3>Khi nào KHÔNG ĐƯỢC TIN?</h3>
+        <div class="kpi-val orange">92,3%</div>
+        <p class="body" style="margin-top:6px">Cờ box ma <b>E6</b> rơi vào vùng xa <code>≥ 15 m</code>; mọi box ma ở T1 (<code>≤ 0,552</code>) và <b>lo3</b> (<code>0,27–0,37</code>, bụi cây 74–126 điểm) đều có <b><code>pp_score</code> thấp</b>. Đồng thời <b>83,3% công T1</b> nằm ở 7 vật model bỏ sót (<code>E5</code>) — thứ model không bao giờ tự báo.</p>
+      </div>
+      <div class="panel">
+        <h3>Nguy hiểm nhất: Lỗi nhân bản</h3>
+        <div class="kpi-val" style="color:var(--red)">585 box</div>
+        <p class="body" style="margin-top:6px">Chỉ một sai lệch nhỏ ở bước xuất/hiệu chuẩn (<code>quy trình</code>) nhân bản đồng loạt lỗi trên <b>53,6% tổng số box</b> (<code>lo1, lo3, lo4, lo6</code>), thậm chí ngay ở cự ly <code>&lt; 15 m</code> (52–100% lỗi) nơi ta thường tin tưởng model nhất.</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">Bước 1 · Sàng lọc số</div>
+        <div class="flow-title">Đo theo class & cự ly</div>
+        <div class="small">So cả 6 lô + kiểm <code>&lt; 15 m</code> để tách lỗi quy trình (đều mọi cự ly) khỏi lỗi model (tăng ở vùng xa).</div>
+      </div>
+      <div class="flow-step s2">
+        <div class="flow-num">Bước 2 · Kiểm chứng mắt</div>
+        <div class="flow-title">Camera & view bên</div>
+        <div class="small">Dùng ngân sách nhỏ (≤ 40 box) mở đúng điểm nghi ngờ: camera gỡ bẫy <code>L-YAW</code> & bụi cây, view bên gỡ bẫy <code>L-Z</code>.</div>
+      </div>
+      <div class="flow-step s3">
+        <div class="flow-num">Bước 3 · Sửa & thử lại</div>
+        <div class="flow-title">Sửa cả lô + mở box mới</div>
+        <div class="small">Chỉ giữ bản sửa khi <code>batch_report_sau_sua</code> hết cờ và ≥ 2 box khác Vòng 2 xác nhận không lệch ngược.</div>
+      </div>
+      <div class="flow-step s4">
+        <div class="flow-num">Bước 4 · Chốt cổng QC</div>
+        <div class="flow-title">QC độc lập có seed</div>
+        <div class="small">Rút mẫu cố định (≥ 60 box, gắn <code>lot_sha256</code>) + lập phiếu lỗi <code>TK-*</code> phản hồi ngược cho đội model.</div>
+      </div>
+    </div>
+
+    <div class="callout teal" style="margin-top:14px; font-size:15px">
+      <b>Thông điệp cốt lõi của ChillCungAI:</b> <i>“Dùng model và script để biết <b>nên nhìn vào đâu</b> — không dùng để <b>thay cho việc nhìn</b>. Một quyết định Release chỉ đáng tin khi số liệu toàn lô, bằng chứng camera/view bên và mẫu QC độc lập cùng chỉ về một kết luận.”</i>
+    </div>
+
+    <div class="footer">
+      <span>Nhóm ChillCungAI (K5-L2): P1 · P2 · P3 · P4 · Kết thúc trình bày</span>
+      <span>ChillCungAI · 05 / 05</span>
+    </div>
+  </section>
+
 </main>
 </body>
 </html>

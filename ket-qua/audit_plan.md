@@ -59,4 +59,8 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 15:25: nâng ngưỡng số mẫu tối thiểu một class `MIN_N` từ `10` lên `20` và ngưỡng `L-Z` (`BASE_TOL`) từ `0,25 m` lên `0,30 m` trong `src/batch_checks.py` vì các class nhỏ (`Pedestrian` 5–10 box, `Truck` 11 box) và dao động mặt đường tự nhiên (`0,03–0,21 m`) gây cảnh báo nhầm khi dùng ngưỡng cũ.
+- thay đổi 15:35: đổi cách đo `L-XY` từ độ lệch tâm điểm LiDAR thô sang dò lưới dịch ngang (`±0,8 m`, bước `0,1 m`) tối ưu số điểm LiDAR trong box (yêu cầu dịch `≥ 0,25 m`, tăng `≥ 25%` điểm và `≥ 2` class đồng hướng) vì LiDAR chỉ nhìn thấy mặt gần nên tâm điểm Car tự nhiên luôn lệch `0,9–1,2 m`, và box bị co nhỏ ở `lo4` cũng tạo lệch giả nếu chỉ xét 1 class.
+- thay đổi 15:45: nâng ngưỡng `batch_rule_yaw_cyclist` lên tỉ lệ ngược `≥ 60%` với `≥ 8` cặp (bỏ cặp vuông góc) và bắt buộc xác nhận bằng camera vì mẫu cặp `Cyclist–Car` nhỏ và dễ lẫn box ma bụi cây.
+- thay đổi 16:40: điều chỉnh phân bổ lượt soi thực tế giữa các lô (`lo1: 4`, `lo2: 4`, `lo3: 8`, `lo4: 4`, `lo5: 5`, `lo6: 10`; tổng **`35/40`** lượt, tiết kiệm 5 lượt dự phòng) vì cần mở thêm camera cho `lo3` (phát hiện 3 box ma bụi cây lẫn trong tín hiệu `L-YAW`) và kiểm kỹ view bên trên `lo6` (P4 + P1 + P2 xác minh Vòng 3).
+- thay đổi 17:05: bổ sung điều kiện phụ `base_minus_diem_thap` (đáy box trừ điểm LiDAR thấp nhất **bên trong** box > `0,15 m`) vào `batch_rule_base` vì `lo1` sau sửa `L-XY` phát sinh cảnh báo nhầm `L-Z` trên riêng `Cyclist` (`+0,314 m` so với vòng ngoài lòng đường, nhưng `-0,048 m` so với điểm bánh xe bên trong box do xe đi trên vỉa hè).

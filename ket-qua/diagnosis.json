@@ -1,11 +1,71 @@
 {
   "group": "ChillCungAI",
   "lots": {
-    "lo1": {"flag": true, "type": "L-XY", "scope": "Car/Cyclist/Pedestrian", "fix": {"dx": -0.35, "dy": 0.35}, "evidence": "Dịch ngược khoảng (-0.4,+0.4) làm điểm LiDAR tăng Car 46%, Cyclist 71%, Pedestrian 244%; audit_log xác nhận trên 3 box.", "verdict": "Release", "root_cause": "model", "opened": 3, "final_file": "lo1_fixed.json"},
-    "lo2": {"flag": false, "type": "L-NONE", "scope": "", "fix": {}, "evidence": "Không có cảnh báo lỗi hàng loạt; 3 box mở đều OK và QC 10/10 OK.", "verdict": "Release", "root_cause": "", "opened": 3, "final_file": ""},
-    "lo3": {"flag": true, "type": "L-YAW", "scope": "Cyclist", "fix": {"dyaw": 3.1416, "drop": ["s01f33:p23", "s03f45:p3", "s01f33:p6"]}, "evidence": "Cyclist ngược hướng Car 7/10 = 70%; camera xác nhận 3 box ma và 3 Cyclist thật. Sau sửa là L-NONE; QC 9/9 OK.", "verdict": "Release", "root_cause": "model", "opened": 8, "final_file": "lo3_fixed.json"},
-    "lo4": {"flag": true, "type": "L-SIZE", "scope": "Car", "fix": {"scale_l": 1.16, "scale_w": 1.16, "scale_h": 1.16, "keep_base": true}, "evidence": "Car trung vị 3.54x1.49x1.27 m, 0% trong Bảng 4.3; sau scale 1.16 đạt 53% và E3 giảm 49 xuống 2. Sau sửa là L-NONE; QC 10/10 OK.", "verdict": "Release", "root_cause": "model", "opened": 4, "final_file": "lo4_fixed.json"},
-    "lo5": {"flag": false, "type": "L-NONE", "scope": "", "fix": {}, "evidence": "Không có cảnh báo lỗi hàng loạt; 5 box mở đều OK và QC 9/9 OK.", "verdict": "Release", "root_cause": "", "opened": 5, "final_file": ""},
-    "lo6": {"flag": true, "type": "L-Z", "scope": "Car/Cyclist", "fix": {"dz": -0.45}, "evidence": "Car +0.518 m và Cyclist +0.555 m trước sửa; sau dz=-0.45 còn +0.068 m và +0.105 m, hết L-Z; QC 8/8 OK.", "verdict": "Release", "root_cause": "model", "opened": 10, "final_file": "lo6_fixed.json"}
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car/Cyclist/Pedestrian",
+      "fix": {"dx": -0.35, "dy": 0.35},
+      "evidence": "Dịch ngược (-0.4,+0.4) tăng điểm LiDAR Car +46%, Cyclist +71%, Pedestrian +244% (5 lô khác ~0%); 3 box E7 Vòng 1 xác nhận cùng chiều lệch. Sau sửa dx=-0.35, dy=+0.35: E7 giảm 92->55, tổng điểm tăng 30406->45760 (+50.5%), batch_report_sau_sua là L-NONE (Cyclist đáy-điểm thấp trong box=-0.048 m), 1 box xác minh sau sửa OK và QC 14/14 OK.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 4,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không có cảnh báo lỗi cả lô (ti_le_E2=0.132, E6=0.009, E7=0.088 thấp nhất 6 lô); 4 box mở (3 Car, 1 Truck) đều OK và QC 10/10 OK. Ghi nhận khác nguồn/pipeline (thiếu pp_id/score/warn, có Truck/Bus).",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {"dyaw": 3.1416, "drop": ["s01f33:p23", "s03f45:p3", "s01f33:p6"]},
+      "evidence": "Cyclist ngược hướng Car 7/10 = 70% (lô khác trung vị 27%); camera xác nhận 3/3 Cyclist thật ngược 180 độ (pp_id 787, 101, 439) và 3 box ma bụi cây (pp_id 802, 957, 882). Sau lật yaw + bỏ 3 box ma: tỉ lệ ngược 70%->43%, batch_report_sau_sua là L-NONE, 2 box Vòng 3 OK và QC 9/9 OK.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 8,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {"scale_l": 1.16, "scale_w": 1.16, "scale_h": 1.16, "keep_base": true},
+      "evidence": "Car trung vị 3.54x1.49x1.27 m, 0% trong Bảng 4.3, E3=49 (2 box pp_id 156, 405 hụt rõ so với điểm LiDAR); sau scale 1.16 giữ đáy: Car 4.11x1.72x1.48 m, 53% trong Bảng 4.3, E3 giảm 49->2, batch_report_sau_sua là L-NONE, 2 box Vòng 3 OK và QC 10/10 OK.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 4,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không có cảnh báo lỗi cả lô (Car +0.143 m 69% trong bảng, Cyclist +0.026 m 94% trong bảng); 5 box mở Vòng 2 đều OK và QC 9/9 OK. Lỗi lẻ Pedestrian (n=10 tản mạn) và E6 ghi vào TK-5.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car/Cyclist",
+      "fix": {"dz": -0.45},
+      "evidence": "Đáy box bay cao: Car +0.518 m (n=117), Cyclist +0.555 m (n=56), 135 cờ E2; 8 box mở Vòng 1–2 xác nhận đồng chiều. Sau dz=-0.45: Car +0.068 m, Cyclist +0.105 m, E2 giảm 135->73, điểm LiDAR tăng 40497->45884 (+13.3%), batch_report_sau_sua là L-NONE, 2 box Vòng 3 (pp_id 500, 558) OK và QC 8/8 OK.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 10,
+      "final_file": "lo6_fixed.json"
+    }
   }
 }

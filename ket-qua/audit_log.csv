@@ -18,11 +18,11 @@ lo4,s04f07,p6,Car,1,P2,Y,E3,nang,lo,Y,"pp_id 156: box hụt, điểm LiDAR thò 
 lo4,s04f27,p7,Car,1,P2,Y,E3,nang,lo,Y,"pp_id 405: box hụt, không bao hết xe; xác nhận L-SIZE Car"
 lo6,s05f41,p7,Car,3,P2,Y,OK,,lo,Y,"pp_id 500, xác minh sau dz=-0.45 (task D25-ChillCungAI-sua-lo6): khe đáy-mặt đường ~0.12 m (trước 0.57 m), nóc box khớp nóc xe; trong mức các lô khác 0.05-0.14 m, dưới ngưỡng E2 0.3 m"
 lo6,s04f47,p8,Car,3,P2,Y,OK,,lo,Y,"pp_id 558, xác minh sau dz=-0.45: khe đáy-mặt đường ~0.15 m (trước 0.60 m), nóc box khớp nóc xe; không hạ thêm vì nóc sẽ cắt vào xe"
-lo6,s04f47,p11,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
-lo6,s03f57,p15,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
-lo6,s01f43,p8,Cyclist,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
-lo6,s03f57,p26,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
-lo6,s03f57,p32,Cyclist,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
+lo6,s04f47,p11,Car,1,P4,Y,E2,nang,lo,Y,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
+lo6,s03f57,p15,Car,1,P4,Y,E2,nang,lo,Y,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
+lo6,s01f43,p8,Cyclist,1,P4,Y,E2,nang,lo,Y,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
+lo6,s03f57,p26,Car,1,P4,Y,E2,nang,lo,Y,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
+lo6,s03f57,p32,Cyclist,1,P4,Y,E2,nang,lo,Y,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
 lo5,s01f40,p28,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
 lo5,s01f40,p30,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
 lo5,s01f40,p22,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"

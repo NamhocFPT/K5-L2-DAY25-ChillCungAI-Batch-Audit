@@ -23,7 +23,7 @@
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | Box 439 ở lo3, frame s01f33 (Cyclist, cách xe 8,6 m, 739 điểm). | Script không đánh dấu box này vì không có Car nào trong 8 m để so sánh. Nhưng khi xem camera, mũi tên của box ngược với hướng xe đạp đi. | Box này cho thấy lỗi nằm ở cả class Cyclist chứ không chỉ ở các box bị đánh dấu, nên nhóm xoay toàn bộ 38 Cyclist. |
 
 - Một quyết định tôi đã đổi sau khi mở box (đưa vào slide 4): Lúc đầu tôi chỉ coi lo3 là một dấu hiệu và nghĩ có thể phải để Hold, vì script chỉ dựa trên 10 cặp Cyclist và Car. Khi mở box, 3 trong 5 box bị đánh dấu hoá ra là box ma, nên tín hiệu của script thực chất chỉ còn 4 trên 7 (57%), dưới ngưỡng. Tuy vậy, cả 3 Cyclist thật mà tôi xem, kể cả box 439 không bị đánh dấu, đều ngược hướng. Vì vậy tôi đổi sang kết luận L-YAW và sửa cả class. Sau sửa, tỉ lệ ngược còn 3 trên 7, gần với mức của các lô khác.
-- Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu (sau T7): (điền sau khi Coach công bố đáp án)
+- Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu (sau T7): Tôi giữ nguyên toàn bộ 4 phép sửa (`lo1`, `lo3`, `lo4`, `lo6`) và quyết định `6/6 Release` vì sau khi nâng cấp `batch_rule_base` đo thêm điểm thấp nhất trong box, cả 6 lô đều về `L-NONE` và QC đạt `60/60 OK`. Điểm tôi còn phân vân là ngưỡng script được tinh chỉnh sau khi quan sát 6 lô nên dễ khớp riêng bộ này, và ở `lo3` các box ma bụi cây vẫn có 74–126 điểm LiDAR nên cần thêm bộ lọc `pp_score < 0,4` kết hợp kiểm tra camera ở các đợt sau.
 
 ## 3. Exit ticket
 
