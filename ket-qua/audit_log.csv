@@ -23,12 +23,12 @@ lo6,s03f57,p15,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơ
 lo6,s01f43,p8,Cyclist,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
 lo6,s03f57,p26,Car,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.518 m
 lo6,s03f57,p32,Cyclist,1,P4,Y,E2,nang,lo,N,Đã kiểm trên CVAT; đáy box cao hơn mặt đất khoảng +0.555 m
-lo5,s01f40,p28,Cyclist,2,P4,Y,OK,,le,N,Đã kiểm trên CVAT; box đúng, không cần sửa
-lo5,s01f40,p30,Cyclist,2,P4,Y,OK,,le,N,Đã kiểm trên CVAT; box đúng, không cần sửa
-lo5,s01f40,p22,Cyclist,2,P4,Y,OK,,le,N,Đã kiểm trên CVAT; box đúng, không cần sửa
-lo5,s01f18,p21,Pedestrian,2,P4,Y,OK,,le,N,Đã kiểm trên CVAT; box đúng, không cần sửa
-lo5,s02f33,p15,Cyclist,2,P4,Y,OK,,le,N,Đã kiểm trên CVAT; box đúng, không cần sửa
-lo3,s01f33,p1,Pedestrian,3,P4,Y,OK,,lo,Y,Đã kiểm trên CVAT sau sửa dyaw; box đúng, không còn lỗi L-YAW
+lo5,s01f40,p28,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
+lo5,s01f40,p30,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
+lo5,s01f40,p22,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
+lo5,s01f18,p21,Pedestrian,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
+lo5,s02f33,p15,Cyclist,2,P4,Y,OK,,le,N,"Đã kiểm trên CVAT; box đúng, không cần sửa"
+lo3,s01f33,p1,Pedestrian,3,P4,Y,OK,,lo,Y,"Đã kiểm trên CVAT sau sửa dyaw; box đúng, không còn lỗi L-YAW"
 lo3,s01f33,p2,Cyclist,3,P4,Y,OK,,lo,Y,Đã kiểm trên CVAT sau sửa dyaw; hướng box khớp vật thể
 lo4,s02f06,p1,Car,3,P4,Y,OK,,lo,Y,Đã kiểm trên CVAT sau scale 1.16; box bao đúng xe
 lo4,s02f06,p2,Car,3,P4,Y,OK,,lo,Y,Đã kiểm trên CVAT sau scale 1.16; box bao đúng xe

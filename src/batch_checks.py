@@ -134,6 +134,7 @@ def rule_points_outside(box, ctx):
 
 MIN_N = 20          # boxes of a class needed before a class-wide flag
 BASE_TOL = 0.30     # m, |median(base - ground)| above this is L-Z (natural spread 0.03-0.21)
+LOW_TOL = 0.20      # m, |median(base - lowest points in box)| must also exceed this (natural -0.18..0.03)
 YAW_REV_RATE = 0.60  # share of Cyclists reversed vs nearest Car (natural 0-48 %)
 YAW_MIN_PAIRS = 8
 XY_MIN_SHIFT = 0.25  # m, best horizontal shift that a lot must agree on across classes
@@ -157,9 +158,22 @@ def _angle(a, b):
     return min(d, math.tau - d)
 
 
+def _base_minus_lowest(box, ctx):
+    """Box base minus the lowest LiDAR points under the footprint (where wheels or feet touch),
+    or None with too few points. Unlike ground_z it does not look at the ring around the box,
+    so a cyclist on a raised kerb is measured against the kerb, not the road beside it."""
+    pts, u, v = ctx.footprint(box)
+    keep = (u <= box["l"] / 2) & (v <= box["w"] / 2)
+    keep &= (pts[:, 2] > base(box) - 1.0) & (pts[:, 2] < box["z"] + box["h"] / 2)
+    z = pts[keep, 2]
+    return base(box) - float(np.percentile(z, 2)) if len(z) >= 20 else None
+
+
 def batch_rule_base(lot, ctx):
-    """L-Z: median of (box base - local ground) per class. Uses the ground under each box,
-    so it does not depend on the road height of the frame (REF_BASE kept as a second view)."""
+    """L-Z: median of (box base - local ground) per class, checked two ways:
+    against the ground ring around the box (ctx.ground_z) and against the lowest points inside
+    the box. A class is flagged only when both agree, so a raised kerb next to the road
+    (Cyclist on a sidewalk) is not mistaken for a floating box (REF_BASE kept as a third view)."""
     evidence, flagged = {}, []
     for cls, group in _classes(lot, 5).items():
         dev = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
@@ -167,11 +181,15 @@ def batch_rule_base(lot, ctx):
             continue
         key = cls.lower()
         med = _median(dev)
+        low = [d for b in group if (d := _base_minus_lowest(b, ctx)) is not None]
+        med_low = _median(low) if len(low) >= 5 else None
         evidence[f"base_minus_ground_{key}"] = med
+        evidence[f"base_minus_diem_thap_{key}"] = med_low
         evidence[f"median_base_{key}"] = _median([base(b) for b in group])
         evidence[f"ref_base_{key}"] = REF_BASE.get(cls)
         evidence[f"n_{key}"] = len(dev)
-        if len(group) >= MIN_N and abs(med) > BASE_TOL:
+        both = med_low is None or (abs(med_low) > LOW_TOL and med_low * med > 0)
+        if len(group) >= MIN_N and abs(med) > BASE_TOL and both:
             flagged.append(cls)
             evidence[f"de_xuat_dz_{key}"] = round(-med, 2)
     if flagged:
