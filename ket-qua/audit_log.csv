@@ -16,3 +16,5 @@ lo3,s03f14,p17,Cyclist,1,P2,Y,E1,nang,lo,N,pp_id 101: camera thấy mũi tên bo
 lo3,s01f33,p3,Cyclist,1,P2,Y,E1,nang,lo,N,"pp_id 439 (8.6 m, script không cờ): mũi tên box ngược hướng di chuyển -> lật cả class Cyclist, xác nhận L-YAW"
 lo4,s04f07,p6,Car,1,P2,Y,E3,nang,lo,N,"pp_id 156: box hụt, điểm LiDAR thò ra ngoài đầu xe"
 lo4,s04f27,p7,Car,1,P2,Y,E3,nang,lo,N,"pp_id 405: box hụt, không bao hết xe; xác nhận L-SIZE Car"
+lo6,s05f41,p7,Car,3,P2,Y,OK,,lo,Y,"pp_id 500, xác minh sau dz=-0.45 (task D25-ChillCungAI-sua-lo6): khe đáy-mặt đường ~0.12 m (trước 0.57 m), nóc box khớp nóc xe; trong mức các lô khác 0.05-0.14 m, dưới ngưỡng E2 0.3 m"
+lo6,s04f47,p8,Car,3,P2,Y,OK,,lo,Y,"pp_id 558, xác minh sau dz=-0.45: khe đáy-mặt đường ~0.15 m (trước 0.60 m), nóc box khớp nóc xe; không hạ thêm vì nóc sẽ cắt vào xe"
